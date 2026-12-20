@@ -1,7 +1,8 @@
 // Offline cache for Yosef Doors
-const CACHE='yosef-v2';
+const CACHE='yosef-v3';
 const CORE=["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/favicon-32.png", "icons/apple-touch-icon.png"];
-const IMGS=["img/alexandra.jpg", "img/amelia.jpg", "img/amit.jpg", "img/andromeda.jpg", "img/arcos.jpg", "img/arcos_lifestyle.jpg", "img/arna.jpg", "img/aya_gold.jpg", "img/basic.jpg", "img/bologna.jpg", "img/canterbury.jpg", "img/classic_double.jpg", "img/cleopatra.jpg", "img/cnc_interior.jpg", "img/doai.jpg", "img/feat_wood.jpg", "img/firenze.jpg", "img/garda.jpg", "img/gaya.jpg", "img/helena.jpg", "img/hero_firenze.jpg", "img/ids7700.jpg", "img/ids9000.jpg", "img/interior_windows.jpg", "img/kyoto.jpg", "img/kyoto_light.jpg", "img/limasol.jpg", "img/lines_black.jpg", "img/lines_gold.jpg", "img/logo_crop.jpg", "img/logo_square.jpg", "img/mamila.jpg", "img/micro_kyoto.jpg", "img/micro_nara.jpg", "img/minimal.jpg", "img/modern_black.jpg", "img/nara.jpg", "img/nara_light.jpg", "img/neve_tzedek.jpg", "img/or.jpg", "img/oxford.jpg", "img/provence.jpg", "img/rei.jpg", "img/romi.jpg", "img/roxana.jpg", "img/shachar.jpg", "img/smart_lifestyle.jpg", "img/sol.jpg", "img/tal.jpg", "img/tom.jpg", "img/tom_z.jpg", "img/triple.jpg", "img/valencia.jpg", "img/versailles.jpg", "img/yaffo.jpg"];
+const IMGS=["img/logo_crop.jpg", "img/logo_square.jpg", "img/door/bd-20001-b-01.jpg", "img/door/bd-51007-b-01.jpg", "img/door/bd-50004-b-02.jpg", "img/door/bd-20009-b-02.jpg", "img/door/bd-70002-b-03.jpg", "img/door/bd-12001-b-01.jpg"];
+// gallery images are cached on first view (see fetch handler)
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).then(()=>c.addAll(IMGS).catch(()=>{}))).then(()=>self.skipWaiting()));
 });
