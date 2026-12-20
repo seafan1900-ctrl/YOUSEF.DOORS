@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>דלתות יוסף · أبواب يوسف</title>
+<!-- App (PWA) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#262a2e">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="דלתות יוסף">
+<meta name="description" content="أبواب يوسف — بيع وتركيب أبواب الدخول الفاخرة. דלתות יוסף — מכירה והרכבה של דלתות כניסה. 058-4012064">
+<!-- Social share preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="דלתות יוסף · أبواب يوسف">
+<meta property="og:description" content="מכירה, הרכבה ועיצוב דלתות כניסה לפי הזמנה · 058-4012064">
+<meta property="og:image" content="img/hero_firenze.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&family=Heebo:wght@300;400;600;700;900&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero_firenze.jpg">
+<style>
+:root{
+  --gold:#c39a3e;
+  --gold-light:#d9b86a;
+  --gold-deep:#a8842f;
+  --charcoal:#393f44;
+  --charcoal-deep:#262a2e;
+  --ink:#1c1f22;
+  --cream:#f4f1ea;
+  --cream-warm:#efe9dd;
+  --paper:#faf8f3;
+  --muted:#5d646a;
+  --line:rgba(57,63,68,.12);
+  --font-body:'Cairo',sans-serif;
+  --font-display:'Amiri',serif;
+}
+html[lang="he"]{
+  --font-body:'Heebo',sans-serif;
+  --font-display:'Frank Ruhl Libre',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.display{font-family:var(--font-display)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* bilingual text visibility */
+[data-he]{display:none}
+[data-ar]{display:inline}
+html[lang="he"] [data-ar]{display:none}
+html[lang="he"] [data-he]{display:inline}
+.lx[data-he]{display:none}
+.lx[data-ar]{display:block}
+html[lang="he"] .lx[data-ar]{display:none}
+html[lang="he"] .lx[data-he]{display:block}
+
+.wrap{width:min(1180px,92%);margin-inline:auto}
+
+/* ---------- Top bar ---------- */
+.topbar{background:var(--charcoal-deep);color:var(--cream);font-size:.82rem;letter-spacing:.3px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.5rem 0}
+.topbar a{transition:color .2s}
+.topbar a:hover{color:var(--gold-light)}
+.topbar .tb-right{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+
+/* ---------- Nav ---------- */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(250,248,243,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0}
+.brand{display:flex;align-items:center;gap:.8rem}
+.brand img{height:54px;width:auto;border-radius:6px}
+.brand-txt b{font-family:var(--font-display);font-size:1.45rem;color:var(--charcoal);display:block;line-height:1.1}
+.brand-txt .sub{font-size:.72rem;color:var(--gold-deep);letter-spacing:1px}
+.menu{display:flex;gap:1.6rem;align-items:center}
+.menu a.lnk{font-weight:600;font-size:.95rem;color:var(--charcoal);position:relative;padding:.2rem 0}
+.menu a.lnk::after{content:"";position:absolute;bottom:-3px;right:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.menu a.lnk:hover::after,.menu a.lnk.on::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#fff;font-weight:700;padding:.75rem 1.6rem;border-radius:40px;font-size:.92rem;transition:.25s;border:none;cursor:pointer;font-family:var(--font-body);box-shadow:0 6px 18px rgba(195,154,62,.3)}
+.btn:hover{background:var(--gold-deep);transform:translateY(-2px);box-shadow:0 10px 26px rgba(195,154,62,.42)}
+.btn svg{width:18px;height:18px}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none}
+.btn-ghost:hover{background:#fff;color:var(--charcoal-deep);transform:translateY(-2px)}
+
+.langsw{display:inline-flex;border:1.5px solid var(--line);border-radius:40px;overflow:hidden;font-family:var(--font-body)}
+.langsw button{background:transparent;border:none;cursor:pointer;padding:.4rem .85rem;font-weight:700;font-size:.85rem;color:var(--charcoal);transition:.2s;line-height:1;font-family:inherit}
+.langsw button.active{background:var(--charcoal);color:#fff}
+.topbar .langsw{border-color:rgba(255,255,255,.3)}
+.topbar .langsw button{color:var(--cream)}
+.topbar .langsw button.active{background:var(--gold);color:#fff}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem}
+.burger span{width:26px;height:2.5px;background:var(--charcoal);border-radius:2px;transition:.3s}
+.menu-close{display:none;position:absolute;top:1.2rem;left:1.4rem;background:none;border:none;font-size:2.4rem;line-height:1;color:var(--charcoal);cursor:pointer}
+.scrim{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--charcoal-deep);color:#fff;padding:0}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 10%,rgba(195,154,62,.16),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(255,255,255,.05),transparent 60%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;padding:4.5rem 0 5rem;min-height:calc(92vh - 110px)}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;color:var(--gold-light);font-weight:600;letter-spacing:1.5px;font-size:.85rem;margin-bottom:1.2rem}
+.hero-tag::before{content:"";width:34px;height:1.5px;background:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.15;margin-bottom:1.3rem;font-weight:700}
+.hero h1 em{color:var(--gold-light);font-style:normal}
+.hero p.lead{color:rgba(255,255,255,.8);font-size:clamp(1rem,1.5vw,1.15rem);max-width:540px;margin-bottom:2.2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stats div b{font-family:var(--font-display);color:var(--gold-light);font-size:2.1rem;display:block;line-height:1.1}
+.hero-stats div .lbl{color:rgba(255,255,255,.66);font-size:.85rem}
+.hero-media{position:relative;justify-self:center;width:100%;max-width:520px}
+.hero-media .frame{position:relative;border-radius:200px 200px 18px 18px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:0 30px 80px rgba(0,0,0,.45);border:6px solid rgba(255,255,255,.06)}
+.hero-media .frame img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero-media::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1.5px solid rgba(195,154,62,.5);border-radius:200px 200px 18px 18px;pointer-events:none}
+.hero-badge{position:absolute;bottom:1.6rem;right:-1.4rem;background:#fff;color:var(--charcoal);border-radius:14px;padding:.8rem 1.1rem;box-shadow:0 16px 40px rgba(0,0,0,.3);display:flex;gap:.7rem;align-items:center}
+.hero-badge i{width:38px;height:38px;border-radius:50%;background:var(--cream-warm);display:flex;align-items:center;justify-content:center;color:var(--gold-deep);font-style:normal}
+.hero-badge i svg{width:20px;height:20px}
+.hero-badge b{display:block;font-size:.95rem;line-height:1.2}
+.hero-badge small{color:var(--muted);font-size:.76rem}
+
+/* ---------- Section base ---------- */
+section{padding:5.5rem 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 3.2rem}
+.sec-kicker{color:var(--gold-deep);font-weight:700;letter-spacing:2px;font-size:.82rem;margin-bottom:.6rem}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.9rem);color:var(--charcoal);line-height:1.2;margin-bottom:.8rem}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.divider{width:60px;height:3px;background:var(--gold);margin:1rem auto 0;border-radius:3px}
+
+/* ---------- Features ---------- */
+.features{background:var(--charcoal);color:#fff;padding:3.5rem 0}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.feat{text-align:center;padding:1rem}
+.feat .ic{width:58px;height:58px;margin:0 auto 1rem;border-radius:50%;background:rgba(195,154,62,.18);display:flex;align-items:center;justify-content:center;color:var(--gold-light)}
+.feat .ic svg{width:28px;height:28px}
+.feat h4{font-family:var(--font-body);font-weight:700;font-size:1.05rem;margin-bottom:.3rem}
+.feat p{color:rgba(255,255,255,.66);font-size:.88rem}
+
+/* ---------- Collections ---------- */
+.collections{background:var(--cream)}
+.coll-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:300px 300px;gap:1.4rem}
+.coll{position:relative;border-radius:16px;overflow:hidden;display:flex;align-items:flex-end;box-shadow:0 14px 40px rgba(40,40,40,.1);cursor:pointer;isolation:isolate}
+.coll img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease;z-index:-2}
+.coll::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,31,34,.88) 0%,rgba(28,31,34,.15) 55%,transparent 100%);z-index:-1}
+.coll:hover img{transform:scale(1.06)}
+.coll .info{padding:1.6rem 1.8rem;color:#fff;width:100%}
+.coll .info span.k{color:var(--gold-light);font-weight:600;font-size:.76rem;letter-spacing:1.5px}
+.coll .info h3{font-size:1.6rem;margin:.2rem 0 .3rem}
+.coll .info p{font-size:.9rem;color:rgba(255,255,255,.82);max-width:340px}
+.coll .go{display:inline-flex;align-items:center;gap:.35rem;margin-top:.6rem;font-size:.85rem;font-weight:700;color:var(--gold-light)}
+.coll .go::after{content:"←";transition:transform .25s}
+.coll:hover .go::after{transform:translateX(-4px)}
+.coll.tall{grid-row:span 2}
+.coll.wide{grid-column:span 2}
+
+/* ---------- Gallery ---------- */
+.filters{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.6rem}
+.filters button{background:transparent;border:1.5px solid var(--line);color:var(--charcoal);padding:.5rem 1.2rem;border-radius:40px;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:.9rem;transition:.22s;display:inline-flex;gap:.4rem;align-items:center}
+.filters button:hover{border-color:var(--gold)}
+.filters button.active{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}
+.filters button .n{font-size:.72rem;background:rgba(57,63,68,.08);border-radius:20px;padding:0 .45rem;line-height:1.6}
+.filters button.active .n{background:rgba(255,255,255,.18)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.door{background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.door:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(40,40,40,.14);border-color:transparent}
+.door .ph{aspect-ratio:3/4;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.door .ph img{width:100%;height:100%;object-fit:contain;padding:.5rem;transition:transform .5s}
+.door:hover .ph img{transform:scale(1.04)}
+.door .cap{padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);gap:.5rem}
+.door .cap b{font-weight:700;font-size:1rem;color:var(--charcoal)}
+.door .cap .tag{font-size:.74rem;color:var(--gold-deep);background:var(--cream-warm);padding:.15rem .6rem;border-radius:20px;white-space:nowrap}
+.door .zoom{position:absolute;top:.7rem;left:.7rem;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s}
+.door:hover .zoom{opacity:1}
+.gal-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:2rem}
+
+/* ---------- Sizes ---------- */
+.sizes{background:var(--paper);padding-top:1rem}
+.size-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.size{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2rem 1.5rem;text-align:center;transition:.3s}
+.size:hover{box-shadow:0 16px 38px rgba(40,40,40,.1);transform:translateY(-4px)}
+.size svg{height:110px;width:auto;margin:0 auto 1.2rem;color:var(--charcoal)}
+.size h4{font-size:1.15rem;color:var(--charcoal);font-weight:700}
+.size .w{font-family:var(--font-display);color:var(--gold-deep);font-size:1.6rem;line-height:1.3;direction:ltr}
+.size p{color:var(--muted);font-size:.86rem}
+.size-note{margin-top:1.6rem;text-align:center;color:var(--muted);font-size:.92rem}
+.size-note b{color:var(--charcoal)}
+
+/* ---------- Process ---------- */
+.process{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:s}
+.step{text-align:center;padding:1.5rem 1rem;position:relative}
+.step .num{counter-increment:s;font-family:var(--font-display);font-size:3rem;color:var(--gold);opacity:.55;line-height:1}
+.step .num::before{content:counter(s)}
+.step h4{font-weight:700;margin:.4rem 0 .4rem;color:var(--charcoal)}
+.step p{font-size:.9rem;color:var(--muted)}
+
+/* ---------- Split (smart) ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--charcoal-deep);border-radius:20px;overflow:hidden}
+.split .img{position:relative;min-height:440px}
+.split .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center}
+.split .txt{padding:3.5rem;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.split .txt .sec-kicker{color:var(--gold-light)}
+.split .txt h2{font-size:2.3rem;margin-bottom:1rem;line-height:1.25}
+.split .txt p{color:rgba(255,255,255,.8);margin-bottom:1rem}
+.split ul{list-style:none;margin:.5rem 0 1.8rem}
+.split li{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem;color:rgba(255,255,255,.9)}
+.split li svg{width:20px;height:20px;color:var(--gold-light);flex-shrink:0}
+
+/* ---------- Inspiration ---------- */
+.inspo{background:var(--cream);padding-top:5rem}
+.inspo-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.2rem;grid-auto-rows:260px}
+.inspo-grid figure{position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in}
+.inspo-grid figure:first-child{grid-row:span 2}
+.inspo-grid figure.wide{grid-column:span 2}
+.inspo-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.inspo-grid figure:hover img{transform:scale(1.05)}
+.inspo-grid figcaption{position:absolute;bottom:.8rem;right:.8rem;background:rgba(255,255,255,.92);color:var(--charcoal);font-weight:700;font-size:.82rem;padding:.25rem .8rem;border-radius:20px}
+
+/* ---------- Polymer ---------- */
+.polymer{background:var(--paper)}
+.poly-intro{max-width:780px;margin:0 auto 3rem;text-align:center;color:#4b5258;font-size:1.06rem}
+.poly-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-bottom:3rem}
+.poly-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.8rem;transition:.3s}
+.poly-card:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(40,40,40,.12);border-color:transparent}
+.poly-card .ic{width:52px;height:52px;border-radius:12px;background:var(--cream-warm);display:flex;align-items:center;justify-content:center;color:var(--gold-deep);margin-bottom:1rem}
+.poly-card .ic svg{width:26px;height:26px}
+.poly-card h4{font-weight:700;color:var(--charcoal);margin-bottom:.4rem;font-size:1.1rem}
+.poly-card p{font-size:.92rem;color:var(--muted)}
+.spec-box{background:var(--charcoal-deep);color:#fff;border-radius:18px;padding:3rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 2.5rem}
+.spec-box .spec-title{grid-column:1/-1;font-family:var(--font-display);font-size:1.7rem;color:var(--gold-light);margin-bottom:.5rem}
+.spec{display:flex;gap:.9rem;align-items:flex-start}
+.spec svg{width:22px;height:22px;color:var(--gold-light);flex-shrink:0;margin-top:.2rem}
+.spec b{display:block;color:#fff;font-weight:700;margin-bottom:.1rem}
+.spec span.d{color:rgba(255,255,255,.72);font-size:.9rem}
+
+/* ---------- CTA ---------- */
+.cta{background:linear-gradient(135deg,var(--gold-deep),var(--gold));text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,255,255,.07);top:-160px;left:-120px}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.7rem}
+.cta p{font-size:1.15rem;opacity:.95;margin-bottom:2rem}
+.cta .btn{background:#fff;color:var(--gold-deep)}
+.cta .btn:hover{background:var(--charcoal-deep);color:#fff}
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+footer{background:var(--charcoal-deep);color:rgba(255,255,255,.75);padding:3.5rem 0 1.5rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+footer h5{color:#fff;font-family:var(--font-display);font-size:1.3rem;margin-bottom:1rem}
+footer .brand img{height:64px;margin-bottom:1rem;border-radius:6px}
+footer a{transition:color .2s;display:block;margin-bottom:.5rem}
+footer a:hover{color:var(--gold-light)}
+.foot-contact div{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+.foot-contact div a{margin:0}
+.foot-contact svg{width:18px;height:18px;color:var(--gold-light);flex-shrink:0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem;text-align:center;font-size:.82rem;color:rgba(255,255,255,.5)}
+
+/* ---------- Lightbox ---------- */
+.lb{position:fixed;inset:0;background:rgba(20,22,24,.95);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:2rem;gap:1rem}
+.lb.open{display:flex}
+.lb img{max-width:min(92vw,900px);max-height:72vh;object-fit:contain;border-radius:10px;background:#fff}
+.lb .close{position:absolute;top:1rem;left:1.2rem;color:#fff;font-size:2.6rem;cursor:pointer;line-height:1;background:none;border:none}
+.lb .nav-b{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:1.6rem;cursor:pointer;transition:.2s}
+.lb .nav-b:hover{background:var(--gold)}
+.lb .prev{right:1.2rem}
+.lb .next{left:1.2rem}
+.lb-bottom{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center}
+.lb-cap{color:#fff;font-family:var(--font-display);font-size:1.5rem}
+.lb-cap small{display:block;font-family:var(--font-body);font-size:.8rem;color:var(--gold-light);text-align:center}
+.lb .btn{padding:.6rem 1.2rem;font-size:.86rem;background:#25D366;box-shadow:none}
+
+.fab{position:fixed;bottom:1.4rem;left:1.4rem;z-index:80;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);transition:.25s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:32px;height:32px;fill:#fff}
+
+/* mobile sticky action bar (hidden on desktop) */
+.mobile-bar{display:none}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .door{animation:none}
+}
+
+@media(max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:2.5rem;min-height:0;padding:3.5rem 0 4rem}
+  .hero-media{max-width:440px}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .coll-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:280px}
+  .coll.tall{grid-row:span 1}
+  .coll.wide{grid-column:span 1}
+  .poly-grid{grid-template-columns:1fr 1fr}
+  .spec-box{grid-template-columns:1fr;padding:2.2rem}
+  .split{grid-template-columns:1fr}
+  .split .img{min-height:300px}
+  .inspo-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .menu{gap:1.1rem}
+}
+@media(max-width:860px) and (min-width:681px){
+  .menu a.lnk{font-size:.85rem}
+}
+@media(max-width:680px){
+  .menu{position:fixed;top:0;right:-100%;height:100vh;height:100dvh;width:80%;max-width:330px;background:var(--paper);flex-direction:column;justify-content:center;gap:1.5rem;transition:right .35s;box-shadow:-10px 0 40px rgba(0,0,0,.18);z-index:70}
+  .menu.open{right:0}
+  .menu a.lnk{font-size:1.1rem}
+  .menu-close{display:block}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .burger{display:flex;z-index:75}
+  .brand img{height:46px}
+  .brand-txt b{font-size:1.2rem}
+  .brand-txt .sub{font-size:.62rem}
+  .nav .wrap{padding:.5rem 0}
+  .hero .wrap{padding:2.6rem 0 3rem}
+  .hero-media{max-width:340px}
+  .hero-badge{right:-.4rem;bottom:1rem;padding:.6rem .8rem}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:.9rem}
+  .door .cap{padding:.7rem .7rem;flex-direction:column;align-items:flex-start;gap:.3rem}
+  .door .zoom{display:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:.4rem;margin-inline:-4%;padding-inline:4%;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex-shrink:0}
+  .coll-grid{grid-template-columns:1fr;grid-auto-rows:260px}
+  .feat-grid,.steps{grid-template-columns:1fr 1fr}
+  .size-grid{grid-template-columns:1fr}
+  .size{display:grid;grid-template-columns:80px 1fr;text-align:right;align-items:center;gap:0 1rem;padding:1.2rem}
+  .size svg{height:80px;margin:0;grid-row:span 3}
+  .poly-grid{grid-template-columns:1fr}
+  .inspo-grid{grid-template-columns:1fr;grid-auto-rows:240px}
+  .inspo-grid figure:first-child{grid-row:span 1}
+  .inspo-grid figure.wide{grid-column:auto}
+  .foot-grid{grid-template-columns:1fr}
+  .topbar .tb-right{display:none}
+  .split .txt{padding:2.2rem}
+  .hero-stats{gap:1.2rem;justify-content:space-between;width:100%}
+  .hero-stats div b{font-size:1.6rem}
+  .hero-stats div .lbl{font-size:.72rem}
+  section{padding:3.5rem 0}
+  .cta-row{flex-direction:column}
+  .cta-row .btn{width:100%;justify-content:center}
+  .lb{padding:1rem}
+  .lb .nav-b{top:auto;bottom:1.2rem;transform:none}
+  .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:85;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.12);border-top:1px solid var(--line)}
+  .mobile-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 0;font-weight:700;font-size:.95rem;font-family:var(--font-body)}
+  .mobile-bar svg{width:20px;height:20px}
+  .mb-call{color:var(--charcoal)}
+  .mb-wa{color:#fff;background:#25D366}
+  .fab{display:none}
+  body{padding-bottom:56px}
+  footer{padding-bottom:4.5rem}
+}
+/* ---------- App install banner ---------- */
+.install{display:none;position:fixed;left:.8rem;right:.8rem;bottom:calc(68px + env(safe-area-inset-bottom));z-index:90;background:var(--charcoal-deep);color:#fff;border-radius:16px;padding:.9rem 1rem;align-items:center;gap:.8rem;box-shadow:0 12px 34px rgba(0,0,0,.3);font-family:var(--font-body)}
+.install.show{display:flex}
+.install img{width:46px;height:46px;border-radius:11px;flex-shrink:0}
+.install .t{flex:1;font-size:.86rem;line-height:1.4}
+.install .t b{display:block;font-size:.95rem;color:var(--gold-light)}
+.install .go{background:var(--gold);color:#fff;border:none;border-radius:30px;padding:.55rem 1rem;font-weight:700;font-family:inherit;cursor:pointer}
+.install .x{background:none;border:none;color:rgba(255,255,255,.6);font-size:1.5rem;cursor:pointer;line-height:1}
+@media(min-width:681px){.install{left:auto;right:1.5rem;bottom:1.5rem;max-width:400px}}
+
+/* ---------- Installed-app mode ---------- */
+@media (display-mode: standalone){
+  .topbar{display:none}
+  header.nav{padding-top:env(safe-area-inset-top)}
+  .mobile-bar{padding-bottom:env(safe-area-inset-bottom)}
+  body{-webkit-user-select:none;user-select:none;overscroll-behavior-y:none}
+  .install{display:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<script>if(!('IntersectionObserver' in window))document.body.classList.add('no-js')</script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+<div class="topbar">
+  <div class="wrap">
+    <div>
+      <span data-ar>صالة عرض ومعرض دائم — تركيب احترافي بضمان</span>
+      <span data-he>אולם תצוגה קבוע — הרכבה מקצועית באחריות</span>
+    </div>
+    <div class="tb-right">
+      <a href="tel:0584012064">📞 058-4012064</a>
+      <a href="https://wa.me/972584012064" target="_blank" rel="noopener"><span data-ar>واتساب</span><span data-he>וואטסאפ</span></a>
+      <div class="langsw">
+        <button data-lang="ar">عربي</button>
+        <button data-lang="he">עברית</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#home" class="brand">
+      <img src="img/logo_crop.jpg" alt="أبواب يوسف · דלתות יוסף" width="74" height="54">
+      <span class="brand-txt">
+        <b><span data-ar>أبواب يوسف</span><span data-he>דלתות יוסף</span></b>
+        <span class="sub"><span data-ar>بيع · تركيب · تصميم حسب الطلب</span><span data-he>מכירה · הרכבה · עיצוב לפי הזמנה</span></span>
+      </span>
+    </a>
+    <nav class="menu" id="menu">
+      <button class="menu-close" id="menuClose" aria-label="close">&times;</button>
+      <a class="lnk" href="#collections"><span data-ar>المجموعات</span><span data-he>קולקציות</span></a>
+      <a class="lnk" href="#gallery"><span data-ar>الموديلات</span><span data-he>דגמים</span></a>
+      <a class="lnk" href="#smart"><span data-ar>الأبواب الذكية</span><span data-he>דלתות חכמות</span></a>
+      <a class="lnk" href="#sizes"><span data-ar>المقاسات</span><span data-he>מידות</span></a>
+      <a class="lnk" href="#polymer"><span data-ar>أبواب البوليمر</span><span data-he>דלתות פולימר</span></a>
+      <a class="lnk" href="#process"><span data-ar>كيف نعمل</span><span data-he>איך עובדים</span></a>
+      <div class="langsw">
+        <button data-lang="ar">عربي</button>
+        <button data-lang="he">עברית</button>
+      </div>
+      <a href="#contact" class="btn"><span data-ar>اطلب عرض سعر</span><span data-he>בקשת הצעת מחיר</span></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="hero-tag"><span data-ar>أبواب الدخول الفاخرة</span><span data-he>דלתות כניסה מעוצבות</span></span>
+      <h1>
+        <span class="lx" data-ar>باب يترك <em>انطباعاً</em><br>لا يُنسى لبيتك</span>
+        <span class="lx" data-he>דלת שמשאירה <em>רושם</em><br>בלתי נשכח בבית</span>
+      </h1>
+      <p class="lead">
+        <span data-ar>أبواب دخول بقلب فولاذي وتشطيب فاخر، بتصاميم كلاسيكية وعصرية تُصنع وتُركَّب حسب طلبك. الأمان والجمال في باب واحد.</span>
+        <span data-he>דלתות כניסה עם ליבת פלדה וגמר איכותי, בסגנונות קלאסיים ומודרניים, מיוצרות ומורכבות לפי הזמנה. ביטחון ויופי בדלת אחת.</span>
+      </p>
+      <div class="hero-cta">
+        <a href="#gallery" class="btn"><span data-ar>استعرض الموديلات</span><span data-he>לצפייה בדגמים</span></a>
+        <a href="#contact" class="btn btn-ghost"><span data-ar>احجز استشارة مجانية</span><span data-he>ייעוץ חינם</span></a>
+      </div>
+      <div class="hero-stats">
+        <div><b>+200</b><span class="lbl"><span data-ar>موديل وتصميم</span><span data-he>דגמים ועיצובים</span></span></div>
+        <div><b><span data-ar>صفر</span><span data-he>קו אפס</span></b><span class="lbl"><span data-ar>تشطيب على خط الجدار</span><span data-he>משקוף בקו הקיר</span></span></div>
+        <div><b><span data-ar>ذكي</span><span data-he>חכם</span></b><span class="lbl"><span data-ar>قفل ذكي اختياري</span><span data-he>מנעול חכם אופציונלי</span></span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="frame"><img src="img/hero_firenze.jpg" alt="باب فيرينزي مزدوج · דלת פירנצה כפולה" fetchpriority="high"></div>
+      <div class="hero-badge">
+        <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg></i>
+        <span><b><span data-ar>موديل فيرينزي</span><span data-he>דגם פירנצה</span></b><small><span data-ar>جناح ونصف · زجاج مقسّى</span><span data-he>כנף וחצי · זכוכית מחוסמת</span></small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg></div>
+        <h4><span data-ar>أمان فولاذي</span><span data-he>ביטחון פלדה</span></h4>
+        <p><span data-ar>قلب فولاذي متين مع زجاج مقسّى في كل الموديلات.</span><span data-he>ליבת פלדה חזקה עם זכוכית מחוסמת בכל הדגמים.</span></p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h4><span data-ar>تصميم حسب الطلب</span><span data-he>עיצוב לפי הזמנה</span></h4>
+        <p><span data-ar>باب مفرد، جناح ونصف، أو مزدوج — بمقاسك بالضبط.</span><span data-he>בודדת, כנף וחצי או כפולה — בדיוק במידה שלך.</span></p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+        <h4><span data-ar>قفل ذكي</span><span data-he>מנעול חכם</span></h4>
+        <p><span data-ar>فتح وإغلاق عبر التطبيق، رمز سري أو بصمة (اختياري).</span><span data-he>פתיחה ונעילה באפליקציה, קודן או ביומטרית (אופציונלי).</span></p>
+      </div>
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h4><span data-ar>تركيب احترافي</span><span data-he>הרכבה מקצועית</span></h4>
+        <p><span data-ar>قياس دقيق وتركيب نظيف مع متابعة بعد البيع.</span><span data-he>מדידה מדויקת והרכבה נקייה עם שירות לאחר המכירה.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collections" id="collections">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span data-ar>مجموعاتنا</span><span data-he>הקולקציות שלנו</span></div>
+      <h2><span data-ar>اختر الأسلوب الذي يشبه بيتك</span><span data-he>בחרו את הסגנון שמתאים לבית</span></h2>
+      <p><span data-ar>من الفخامة الكلاسيكية إلى البساطة العصرية، كل مجموعة مصممة بعناية في التفاصيل.</span><span data-he>מהיוקרה הקלאסית ועד המינימליזם המודרני, כל קולקציה מעוצבת בקפידה.</span></p>
+      <div class="divider"></div>
+    </div>
+    <div class="coll-grid">
+      <a href="#gallery" data-go="classic" class="coll tall reveal">
+        <img src="img/classic_double.jpg" alt="أبواب كلاسيك · דלתות קלאסי" loading="lazy">
+        <div class="info"><span class="k">RD500 CLASSIC</span><h3><span data-ar>كلاسيك</span><span data-he>קלאסי</span></h3><p><span data-ar>أبواب بحضور أنيق وقوي، مزيج بين القديم والحديث مع نوافذ وأشغال حديد.</span><span data-he>דלתות עם נוכחות אלגנטית וחזקה, שילוב בין הישן לחדש עם חלונות וסורגים מעוצבים.</span></p><span class="go"><span data-ar>شاهد الموديلات</span><span data-he>לדגמים</span></span></div>
+      </a>
+      <a href="#gallery" data-go="modern" class="coll wide reveal">
+        <img src="img/modern_black.jpg" alt="أبواب عصرية · דלתות מודרניות" loading="lazy" style="object-position:center 40%">
+        <div class="info"><span class="k">RD300 MODERN</span><h3><span data-ar>عصري</span><span data-he>מודרני</span></h3><p><span data-ar>خطوط نظيفة، مقابض سحب طويلة وتشطيب على خط الجدار.</span><span data-he>קווים נקיים, ידיות משיכה ארוכות ומשקוף בקו הקיר.</span></p><span class="go"><span data-ar>شاهد الموديلات</span><span data-he>לדגמים</span></span></div>
+      </a>
+      <a href="#gallery" data-go="wood" class="coll reveal">
+        <img src="img/feat_wood.jpg" alt="أبواب شبه خشب · דמוי עץ" loading="lazy">
+        <div class="info"><span class="k">WOOD LOOK</span><h3><span data-ar>شبه الخشب</span><span data-he>דמוי עץ</span></h3><p><span data-ar>دفء الخشب بمتانة الفولاذ.</span><span data-he>חמימות העץ בחוזק הפלדה.</span></p><span class="go"><span data-ar>شاهد الموديلات</span><span data-he>לדגמים</span></span></div>
+      </a>
+      <a href="#gallery" data-go="cnc" class="coll reveal">
+        <img src="img/cnc_interior.jpg" alt="قص فولاذ CNC · חיתוכי פלדה" loading="lazy">
+        <div class="info"><span class="k">CNC CUT</span><h3><span data-ar>قص فولاذ وسورج</span><span data-he>חיתוכי פלדה וסורג</span></h3><p><span data-ar>تصاميم هندسية بقص ليزر CNC.</span><span data-he>עיצובים גאומטריים בחיתוך CNC.</span></p><span class="go"><span data-ar>شاهد الموديلات</span><span data-he>לדגמים</span></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span data-ar>معرض الموديلات</span><span data-he>גלריית הדגמים</span></div>
+      <h2><span data-ar>تشكيلة واسعة من الأبواب</span><span data-he>מבחר רחב של דלתות</span></h2>
+      <p><span data-ar>اضغط على أي باب لعرضه بشكل أكبر. كل الموديلات متوفرة بألوان إضافية.</span><span data-he>לחצו על דלת לתצוגה מוגדלת. כל הדגמים זמינים בגוונים נוספים.</span></p>
+      <div class="divider"></div>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="active" data-f="all"><span data-ar>الكل</span><span data-he>הכל</span><span class="n"></span></button>
+      <button data-f="classic"><span data-ar>كلاسيكي</span><span data-he>קלאסי</span><span class="n"></span></button>
+      <button data-f="modern"><span data-ar>عصري</span><span data-he>מודרני</span><span class="n"></span></button>
+      <button data-f="cnc"><span data-ar>قص فولاذ</span><span data-he>חיתוכי פלדה</span><span class="n"></span></button>
+      <button data-f="wood"><span data-ar>خشبي</span><span data-he>דמוי עץ</span><span class="n"></span></button>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+    <p class="gal-note"><span data-ar>الألوان في الصور للتوضيح فقط — كل موديل متوفر بجميع ألوان المروحة.</span><span data-he>הגוונים בתמונות להמחשה בלבד — כל דגם זמין בכל גווני המניפה.</span></p>
+  </div>
+</section>
+
+<section id="smart" style="padding-top:1rem">
+  <div class="wrap reveal">
+    <div class="split">
+      <div class="txt">
+        <div class="sec-kicker">SMART · <span data-ar>أبواب ذكية</span><span data-he>דלתות חכמות</span></div>
+        <h2><span data-ar>افتح بابك من هاتفك</span><span data-he>פותחים את הדלת מהנייד</span></h2>
+        <p><span data-ar>طوّر أي باب دخول إلى باب ذكي مع قفل مدمج مخفي داخل جسم الباب، يُتحكَّم به عبر التطبيق، رمز سري، أو بصمة.</span><span data-he>שדרגו כל דלת כניסה לדלת חכמה עם מנעול אינטגרלי חבוי בגוף הדלת, נשלט באפליקציה, קודן או ביומטרית.</span></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-ar>قفل ذكي مدمج ومخفي</span><span data-he>מנעול חכם אינטגרלי וחבוי</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-ar>فتح بالتطبيق / رمز / بصمة</span><span data-he>פתיחה באפליקציה / קודן / ביומטרית</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-ar>زجاج مقسّى للأمان</span><span data-he>זכוכית מחוסמת לביטחון</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-ar>تشطيب صامد لتقلبات الطقس</span><span data-he>גמר עמיד בתנאי מזג אוויר</span></li>
+        </ul>
+        <a href="#contact" class="btn" style="align-self:flex-start"><span data-ar>اسأل عن الباب الذكي</span><span data-he>לפרטים על הדלת החכמה</span></a>
+      </div>
+      <div class="img"><img src="img/smart_lifestyle.jpg" alt="باب ذكي مع قارئ بصمة · דלת חכמה עם קורא טביעת אצבע" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sizes" id="sizes" style="padding-top:5rem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span data-ar>المقاسات</span><span data-he>מידות</span></div>
+      <h2><span data-ar>كل باب بالمقاس المناسب لفتحتك</span><span data-he>כל דלת במידה של הפתח שלכם</span></h2>
+      <p><span data-ar>جميع أبواب الدخول متوفرة كباب مفرد، جناح ونصف أو باب مزدوج.</span><span data-he>את כל דלתות הכניסה ניתן להזמין כדלת בודדת, כנף וחצי או דלת כפולה.</span></p>
+      <div class="divider"></div>
+    </div>
+    <div class="size-grid">
+      <div class="size reveal">
+        <svg viewBox="0 0 60 100" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="12" y="4" width="36" height="92" rx="1"/><rect x="18" y="12" width="24" height="34"/><rect x="18" y="56" width="24" height="32"/><circle cx="42" cy="52" r="1.8" fill="currentColor"/></svg>
+        <h4><span data-ar>باب مفرد</span><span data-he>דלת בודדת</span></h4>
+        <div class="w">≤ 100 <small>cm</small></div>
+        <p><span data-ar>باب مكبّر: 100–120 سم</span><span data-he>דלת מוגדלת: 100–120 ס״מ</span></p>
+      </div>
+      <div class="size reveal">
+        <svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="22" height="92" rx="1"/><rect x="28" y="4" width="46" height="92" rx="1"/><rect x="11" y="12" width="12" height="34"/><rect x="34" y="12" width="34" height="34"/><rect x="34" y="56" width="34" height="32"/><circle cx="32" cy="52" r="1.8" fill="currentColor"/></svg>
+        <h4><span data-ar>جناح ونصف</span><span data-he>כנף וחצי</span></h4>
+        <div class="w">135–165 <small>cm</small></div>
+        <p><span data-ar>الحل الأكثر طلباً للمداخل الواسعة</span><span data-he>הפתרון המבוקש לכניסות רחבות</span></p>
+      </div>
+      <div class="size reveal">
+        <svg viewBox="0 0 90 100" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="4" width="40" height="92" rx="1"/><rect x="45" y="4" width="40" height="92" rx="1"/><rect x="11" y="12" width="28" height="34"/><rect x="51" y="12" width="28" height="34"/><rect x="11" y="56" width="28" height="32"/><rect x="51" y="56" width="28" height="32"/><circle cx="41" cy="52" r="1.8" fill="currentColor"/><circle cx="49" cy="52" r="1.8" fill="currentColor"/></svg>
+        <h4><span data-ar>باب مزدوج</span><span data-he>דלת כפולה</span></h4>
+        <div class="w">175–220 <small>cm</small></div>
+        <p><span data-ar>جناحان متماثلان بحضور فخم</span><span data-he>שתי כנפיים זהות בנוכחות מרשימה</span></p>
+      </div>
+    </div>
+    <p class="size-note reveal"><span data-ar>* الارتفاع: <b>210–240 سم</b> من البلاط النهائي. نأتي للقياس الدقيق مجاناً قبل التصنيع.</span><span data-he>* גובה: <b>210–240 ס״מ</b> מריצוף סופי. מדידה מדויקת אצלכם בחינם לפני הייצור.</span></p>
+  </div>
+</section>
+
+<section class="inspo" id="inspo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span data-ar>إلهام</span><span data-he>השראה</span></div>
+      <h2><span data-ar>أبوابنا في بيوت حقيقية</span><span data-he>הדלתות שלנו בבתים אמיתיים</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="inspo-grid">
+      <figure class="reveal" data-src="img/hero_firenze.jpg"><img src="img/hero_firenze.jpg" alt="فيرينزي · פירנצה" loading="lazy"><figcaption><span data-ar>فيرينزي</span><span data-he>פירנצה</span></figcaption></figure>
+      <figure class="reveal" data-src="img/arcos_lifestyle.jpg"><img src="img/arcos_lifestyle.jpg" alt="أركوس · ארקוס" loading="lazy"><figcaption><span data-ar>أركوس</span><span data-he>ארקוס</span></figcaption></figure>
+      <figure class="reveal" data-src="img/versailles.jpg"><img src="img/versailles.jpg" alt="فرساي · ורסאי" loading="lazy"><figcaption><span data-ar>فرساي</span><span data-he>ורסאי</span></figcaption></figure>
+      <figure class="reveal wide" data-src="img/interior_windows.jpg"><img src="img/interior_windows.jpg" alt="نوافذ وسورج · חלונות וסורגים" loading="lazy"><figcaption><span data-ar>سلسلة النوافذ والسورج</span><span data-he>סדרת חלונות וסורגים</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="polymer" id="polymer">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span data-ar>أبواب البوليمر · WPC / PVC</span><span data-he>דלתות פולימר · WPC / PVC</span></div>
+      <h2><span data-ar>أبواب البوليمر للغرف والحمامات والمطابخ</span><span data-he>דלתות פולימר לחדרים, אמבטיות ומטבחים</span></h2>
+      <div class="divider"></div>
+    </div>
+    <p class="poly-intro reveal">
+      <span data-ar>أبواب البوليمر (المعروفة بأبواب WPC أو PVC) مركبة من البلاستيك ومسحوق الخشب. تتميز بأنها مقاومة للماء تماماً، عازلة للصوت والحرارة، ولا تتأثر بالرطوبة أو العفن. تتوفر بتشطيبات تحاكي الخشب الطبيعي وهي مثالية للغرف والحمامات والمطابخ.</span>
+      <span data-he>דלתות פולימר (המוכרות כדלתות WPC או PVC) עשויות משילוב של פלסטיק ואבקת עץ. הן עמידות לחלוטין במים, מבודדות רעש וחום, ואינן מושפעות מלחות או עובש. מגיעות בגימורים דמויי עץ טבעי ומושלמות לחדרים, אמבטיות ומטבחים.</span>
+    </p>
+
+    <div class="poly-grid">
+      <div class="poly-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s7 7.6 7 12a7 7 0 11-14 0c0-4.4 7-12 7-12z"/></svg></div>
+        <h4><span data-ar>مقاومة للماء والرطوبة</span><span data-he>עמידות במים ולחות</span></h4>
+        <p><span data-ar>لا تنتفخ ولا تتآكل، مما يجعلها ممتازة لأماكن الاستخدام الرطب.</span><span data-he>אינן מתנפחות ואינן מתקלפות, מצוינות לאזורים רטובים.</span></p>
+      </div>
+      <div class="poly-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+        <h4><span data-ar>عزل الصوت والضوضاء</span><span data-he>בידוד רעש ושקט</span></h4>
+        <p><span data-ar>تضمن خصوصية عالية داخل غرف المنزل والمكاتب.</span><span data-he>מבטיחות פרטיות גבוהה בחדרי הבית והמשרד.</span></p>
+      </div>
+      <div class="poly-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+        <h4><span data-ar>مقاومة للحشرات</span><span data-he>עמידות בפני מזיקים</span></h4>
+        <p><span data-ar>لا تتعرض للتسوس أو النمل الأبيض.</span><span data-he>אינן נרקבות ואינן נפגעות מטרמיטים.</span></p>
+      </div>
+      <div class="poly-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 7.5L12 16l-4-4"/><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/></svg></div>
+        <h4><span data-ar>صيانة منخفضة</span><span data-he>תחזוקה נמוכה</span></h4>
+        <p><span data-ar>لا تحتاج للطلاء المستمر، وسطحها سهل التنظيف ولا يبهت.</span><span data-he>אינן דורשות צביעה מתמדת, משטח קל לניקוי שאינו דוהה.</span></p>
+      </div>
+      <div class="poly-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.8 7.5 18.2l1-5.5-4-3.9L10 8z"/></svg></div>
+        <h4><span data-ar>مظهر جمالي</span><span data-he>מראה אסתטי</span></h4>
+        <p><span data-ar>تأتي بعدة ألوان عصرية وتصاميم تحاكي الملمس الخشبي.</span><span data-he>מגיעות במגוון גוונים מודרניים ועיצובים דמויי עץ.</span></p>
+      </div>
+      <div class="poly-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 4v16"/></svg></div>
+        <h4><span data-ar>تُصنع حسب الطلب</span><span data-he>מיוצרות לפי הזמנה</span></h4>
+        <p><span data-ar>مقاسات متعددة بارتفاعات من 205 إلى 240 سم حسب احتياجك.</span><span data-he>מידות מגוונות בגבהים מ-205 עד 240 ס״מ לפי הצורך.</span></p>
+      </div>
+    </div>
+
+    <div class="spec-box reveal">
+      <div class="spec-title"><span data-ar>أبرز المواصفات الفنية</span><span data-he>מפרט טכני עיקרי</span></div>
+      <div class="spec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div><b><span data-ar>التركيب الأساسي</span><span data-he>הרכב הליבה</span></b><span class="d"><span data-ar>بوليمر بكر ~70% + ألياف خشب 15% + مواد داعمة 15%.</span><span data-he>פולימר בתולי ~70% + סיבי עץ 15% + חומרים תומכים 15%.</span></span></div>
+      </div>
+      <div class="spec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+        <div><b><span data-ar>العزل</span><span data-he>בידוד</span></b><span class="d"><span data-ar>تُحشى بمواد عازلة (الفل أو البولي يوريثان) لعزل الصوت والحرارة.</span><span data-he>ממולאות בחומרי בידוד (לבד או פוליאוריתן) לבידוד רעש וחום.</span></span></div>
+      </div>
+      <div class="spec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        <div><b><span data-ar>السماكة</span><span data-he>עובי</span></b><span class="d"><span data-ar>جسم الباب عادةً بين 4.5 و7 سم لمزيد من المتانة والأمان.</span><span data-he>גוף הדלת בדרך כלל בין 4.5 ל-7 ס״מ למרבית החוזק והביטחון.</span></span></div>
+      </div>
+      <div class="spec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 6H3v12h18z"/><path d="M3 10h18"/></svg>
+        <div><b><span data-ar>الأبعاد</span><span data-he>מידות</span></b><span class="d"><span data-ar>ارتفاعات من 205 إلى 240 سم، وتُصنع حسب الطلب.</span><span data-he>גבהים מ-205 עד 240 ס״מ, מיוצרות לפי הזמנה.</span></span></div>
+      </div>
+      <div class="spec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        <div><b><span data-ar>الإكسسوارات</span><span data-he>אביזרים</span></b><span class="d"><span data-ar>أقفال مغناطيسية و3 مفصلات قوية لإغلاق صامت واستخدام مكثف.</span><span data-he>מנעולים מגנטיים ו-3 צירים חזקים לסגירה שקטה ושימוש אינטנסיבי.</span></span></div>
+      </div>
+      <div class="spec">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+        <div><b><span data-ar>الاستخدام المثالي</span><span data-he>שימוש אידיאלי</span></b><span class="d"><span data-ar>الغرف، الحمامات، والمطابخ — كل الأماكن الرطبة.</span><span data-he>חדרים, אמבטיות ומטבחים — כל האזורים הרטובים.</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span data-ar>كيف نعمل</span><span data-he>איך עובדים</span></div>
+      <h2><span data-ar>من الفكرة إلى التركيب</span><span data-he>מהרעיון ועד ההרכבה</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num"></div><h4><span data-ar>استشارة وقياس</span><span data-he>ייעוץ ומדידה</span></h4><p><span data-ar>نحدد المقاس والأسلوب المناسب لفتحة بابك.</span><span data-he>מתאימים את המידה והסגנון לפתח שלך.</span></p></div>
+      <div class="step reveal"><div class="num"></div><h4><span data-ar>اختيار الموديل</span><span data-he>בחירת הדגם</span></h4><p><span data-ar>الموديل، اللون، المقبض والإضافات حسب ذوقك.</span><span data-he>דגם, גוון, ידית ושדרוגים לפי הטעם שלך.</span></p></div>
+      <div class="step reveal"><div class="num"></div><h4><span data-ar>التصنيع</span><span data-he>ייצור</span></h4><p><span data-ar>يُصنع بابك حسب الطلب بأعلى جودة.</span><span data-he>הדלת מיוצרת לפי הזמנה באיכות גבוהה.</span></p></div>
+      <div class="step reveal"><div class="num"></div><h4><span data-ar>التركيب</span><span data-he>הרכבה</span></h4><p><span data-ar>تركيب نظيف واحترافي ومتابعة بعد البيع.</span><span data-he>הרכבה נקייה ומקצועית עם שירות לאחר מכן.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap reveal">
+    <h2><span data-ar>جاهز لباب أحلامك؟</span><span data-he>מוכנים לדלת המושלמת?</span></h2>
+    <p><span data-ar>تواصل معنا اليوم لاستشارة مجانية وعرض سعر بدون التزام.</span><span data-he>צרו קשר עוד היום לייעוץ חינם והצעת מחיר ללא התחייבות.</span></p>
+    <div class="cta-row">
+      <a href="tel:0584012064" class="btn">📞 <span data-ar>اتصل: 058-4012064</span><span data-he>חייגו: 058-4012064</span></a>
+      <a href="https://wa.me/972584012064" target="_blank" rel="noopener" class="btn">💬 <span data-ar>راسلنا واتساب</span><span data-he>שלחו וואטסאפ</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand-col">
+        <div class="brand"><img src="img/logo_crop.jpg" alt="أبواب يوسف · דלתות יוסף" loading="lazy"></div>
+        <p style="max-width:320px"><span data-ar>أبواب يوسف — بيع وتركيب أبواب الدخول الفاخرة وتصميم حسب الطلب. جودة، أمان، وأناقة لكل بيت.</span><span data-he>דלתות יוסף — מכירה והרכבה של דלתות כניסה מעוצבות לפי הזמנה. איכות, ביטחון ואלגנטיות לכל בית.</span></p>
+      </div>
+      <div>
+        <h5><span data-ar>روابط</span><span data-he>קישורים</span></h5>
+        <a href="#collections"><span data-ar>المجموعات</span><span data-he>קולקציות</span></a>
+        <a href="#gallery"><span data-ar>الموديلات</span><span data-he>דגמים</span></a>
+        <a href="#smart"><span data-ar>الأبواب الذكية</span><span data-he>דלתות חכמות</span></a>
+        <a href="#sizes"><span data-ar>المقاسات</span><span data-he>מידות</span></a>
+        <a href="#polymer"><span data-ar>أبواب البوليمر</span><span data-he>דלתות פולימר</span></a>
+        <a href="#process"><span data-ar>كيف نعمل</span><span data-he>איך עובדים</span></a>
+      </div>
+      <div class="foot-contact">
+        <h5><span data-ar>تواصل معنا</span><span data-he>צרו קשר</span></h5>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:0584012064">058-4012064</a></div>
+        <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15l-1.3 4.7L7 20.4A10 10 0 1012 2z"/></svg><a href="https://wa.me/972584012064" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><a href="https://dlatot-hayalomim.co.il" target="_blank" rel="noopener">dlatot-hayalomim.co.il</a></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-ar>صالة عرض ومعرض دائم</span><span data-he>אולם תצוגה קבוע</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> <span data-ar>أبواب يوسف — جميع الحقوق محفوظة · الصور للتوضيح فقط</span><span data-he>דלתות יוסף — כל הזכויות שמורות · התמונות להמחשה בלבד</span></div>
+  </div>
+</footer>
+
+<!-- Mobile sticky action bar -->
+<div class="mobile-bar" id="mobileBar">
+  <a href="tel:0584012064" class="mb-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+    <span data-ar>اتصل الآن</span><span data-he>חייגו עכשיו</span>
+  </a>
+  <a href="https://wa.me/972584012064" target="_blank" rel="noopener" class="mb-wa">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15l-1.3 4.7L7 20.4A10 10 0 1012 2z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</div>
+
+<!-- App install banner -->
+<div class="install" id="installBar">
+  <img src="icons/icon-192.png" alt="">
+  <div class="t">
+    <b><span data-ar>ثبّت تطبيق أبواب يوسف</span><span data-he>התקינו את האפליקציה</span></b>
+    <span id="installHint"><span data-ar>وصول سريع من شاشة الهاتف، ويعمل بدون إنترنت</span><span data-he>גישה מהירה ממסך הבית, עובדת גם בלי אינטרנט</span></span>
+  </div>
+  <button class="go" id="installGo"><span data-ar>تثبيت</span><span data-he>התקנה</span></button>
+  <button class="x" id="installX" aria-label="close">&times;</button>
+</div>
+
+<a class="fab" href="https://wa.me/972584012064" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15l-1.3 4.7L7 20.4A10 10 0 1012 2z"/></svg>
+</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="close" id="lbClose" aria-label="close">&times;</button>
+  <button class="nav-b prev" id="lbPrev" aria-label="previous">›</button>
+  <button class="nav-b next" id="lbNext" aria-label="next">‹</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-bottom">
+    <div class="lb-cap" id="lbCap"></div>
+    <a class="btn" id="lbAsk" href="#" target="_blank" rel="noopener"><span data-ar>اسأل عن هذا الموديل</span><span data-he>לשאול על הדגם</span></a>
+  </div>
+</div>
+
+<script>
+const doors=[
+  // classic — windows & bars series
+  {ar:"فيرينزي",he:"פירנצה",img:"firenze",c:"classic"},
+  {ar:"أركوس",he:"ארקוס",img:"arcos",c:"classic"},
+  {ar:"فالنسيا",he:"ולנסיה",img:"valencia",c:"classic"},
+  {ar:"أندروميدا",he:"אנדרומדה",img:"andromeda",c:"classic"},
+  {ar:"نفيه تسيدك",he:"נווה צדק",img:"neve_tzedek",c:"classic"},
+  {ar:"يافا",he:"יפו",img:"yaffo",c:"classic"},
+  {ar:"ماميلا",he:"ממילא",img:"mamila",c:"classic"},
+  {ar:"كانتربري",he:"קנטברי",img:"canterbury",c:"classic"},
+  {ar:"بولونيا",he:"בולוניה",img:"bologna",c:"classic"},
+  {ar:"غايا",he:"גאיה",img:"gaya",c:"classic"},
+  {ar:"أرنا",he:"ארנה",img:"arna",c:"classic"},
+  {ar:"عميت",he:"עמית",img:"amit",c:"classic"},
+  {ar:"IDS 9000",he:"IDS 9000",img:"ids9000",c:"classic"},
+  {ar:"IDS 7700",he:"IDS 7700",img:"ids7700",c:"classic"},
+  {ar:"شاحار",he:"שחר",img:"shachar",c:"classic"},
+  {ar:"طال",he:"טל",img:"tal",c:"classic"},
+  // modern
+  {ar:"ليماسول",he:"לימסול",img:"limasol",c:"modern"},
+  {ar:"تريبل",he:"טריפל",img:"triple",c:"modern"},
+  {ar:"دواي",he:"דואי",img:"doai",c:"modern"},
+  {ar:"بروفانس",he:"פרובנס",img:"provence",c:"modern"},
+  {ar:"غاردا",he:"גארדה",img:"garda",c:"modern"},
+  {ar:"بيسيك",he:"בייסיק",img:"basic",c:"modern"},
+  {ar:"كليوباترا",he:"קלאופטרה",img:"cleopatra",c:"modern"},
+  {ar:"لاينز بلاك",he:"ליינס בלאק",img:"lines_black",c:"modern"},
+  {ar:"لاينز جولد",he:"ליינס גולד",img:"lines_gold",c:"modern"},
+  {ar:"آية جولد",he:"איה גולד",img:"aya_gold",c:"modern"},
+  {ar:"مينيمال",he:"מינימאל",img:"minimal",c:"modern"},
+  {ar:"أكسفورد",he:"אוקספורד",img:"oxford",c:"modern"},
+  {ar:"أور",he:"אור",img:"or",c:"modern"},
+  {ar:"راي",he:"ריי",img:"rei",c:"modern"},
+  {ar:"رومي",he:"רומי",img:"romi",c:"modern"},
+  {ar:"هيلينا",he:"הלנה",img:"helena",c:"modern"},
+  // CNC steel cuts
+  {ar:"كيوتو",he:"קיוטו",img:"kyoto",c:"cnc"},
+  {ar:"كيوتو لايت",he:"קיוטו לייט",img:"kyoto_light",c:"cnc"},
+  {ar:"ميكرو كيوتو",he:"מיקרו קיוטו",img:"micro_kyoto",c:"cnc"},
+  {ar:"نارا",he:"נארה",img:"nara",c:"cnc"},
+  {ar:"نارا لايت",he:"נארה לייט",img:"nara_light",c:"cnc"},
+  {ar:"ميكرو نارا",he:"מיקרו נארה",img:"micro_nara",c:"cnc"},
+  // wood look
+  {ar:"ألكسندرا",he:"אלכסנדרה",img:"alexandra",c:"wood"},
+  {ar:"روكسانا",he:"רוקסנה",img:"roxana",c:"wood"},
+  {ar:"أميليا",he:"אמיליה",img:"amelia",c:"wood"},
+  {ar:"توم Z",he:"טום Z",img:"tom_z",c:"wood"},
+  {ar:"توم",he:"טום",img:"tom",c:"wood"},
+  {ar:"سول",he:"סול",img:"sol",c:"wood"},
+];
+const labels={
+  classic:{ar:"كلاسيكي",he:"קלאסי"},
+  modern:{ar:"عصري",he:"מודרני"},
+  cnc:{ar:"قص فولاذ",he:"חיתוכי פלדה"},
+  wood:{ar:"خشبي",he:"דמוי עץ"}
+};
+const WA='972584012064';
+let curLang='he';
+try{curLang=localStorage.getItem('yosef-lang')||'he'}catch(e){}
+let curFilter='all', shown=[], lbIndex=-1, lbList=[];
+
+// filter counts
+document.querySelectorAll('#filters button').forEach(function(b){
+  var f=b.dataset.f;
+  b.querySelector('.n').textContent=f==='all'?doors.length:doors.filter(function(d){return d.c===f}).length;
+});
+
+const grid=document.getElementById('gallery-grid');
+function render(){
+  grid.innerHTML='';
+  shown=doors.filter(function(d){return curFilter==='all'||d.c===curFilter});
+  shown.forEach(function(d,i){
+    const name=d[curLang], tag=labels[d.c][curLang];
+    const el=document.createElement('div');
+    el.className='door';
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.style.animationDelay=Math.min(i,12)*30+'ms';
+    el.innerHTML='<div class="zoom"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#393f44" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></div>'+
+      '<div class="ph"><img loading="lazy" decoding="async" src="img/'+d.img+'.jpg" alt="'+name+'" width="600" height="800"></div>'+
+      '<div class="cap"><b>'+name+'</b><span class="tag">'+tag+'</span></div>';
+    el.onclick=function(){openLb(shown.map(toItem),i)};
+    el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}};
+    grid.appendChild(el);
+  });
+}
+function toItem(d){return {src:'img/'+d.img+'.jpg',name:d[curLang],tag:labels[d.c][curLang],model:true}}
+
+function setFilter(f){
+  curFilter=f;
+  document.querySelectorAll('#filters button').forEach(function(x){x.classList.toggle('active',x.dataset.f===f)});
+  render();
+}
+document.querySelectorAll('#filters button').forEach(function(b){b.onclick=function(){setFilter(b.dataset.f)}});
+document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){setFilter(a.dataset.go)})});
+
+function setLang(lang){
+  curLang=lang;
+  try{localStorage.setItem('yosef-lang',lang)}catch(e){}
+  document.documentElement.lang=lang;
+  document.documentElement.dir='rtl';
+  document.title=lang==='he'?'דלתות יוסף · מכירה והרכבה של דלתות כניסה':'أبواب يوسف · بيع وتركيب أبواب الدخول';
+  document.querySelectorAll('.langsw button').forEach(function(b){b.classList.toggle('active', b.dataset.lang===lang)});
+  render();
+}
+document.querySelectorAll('.langsw button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+
+// ---------- Lightbox ----------
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbAsk=document.getElementById('lbAsk');
+function showLb(){
+  const it=lbList[lbIndex];
+  lbImg.src=it.src;lbImg.alt=it.name;
+  lbCap.innerHTML=it.name+(it.tag?'<small>'+it.tag+'</small>':'');
+  const msg=curLang==='he'?'שלום, אשמח לפרטים על דגם '+it.name:'مرحباً، أود الاستفسار عن موديل '+it.name;
+  lbAsk.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  const multi=lbList.length>1;
+  document.getElementById('lbPrev').style.display=multi?'':'none';
+  document.getElementById('lbNext').style.display=multi?'':'none';
+}
+function openLb(list,i){lbList=list;lbIndex=i;showLb();lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+function step(n){if(!lb.classList.contains('open')||lbList.length<2)return;lbIndex=(lbIndex+n+lbList.length)%lbList.length;showLb()}
+document.getElementById('lbClose').onclick=closeLb;
+document.getElementById('lbPrev').onclick=function(e){e.stopPropagation();step(-1)};
+document.getElementById('lbNext').onclick=function(e){e.stopPropagation();step(1)};
+lb.onclick=function(e){if(e.target===lb)closeLb()};
+document.addEventListener('keydown',function(e){
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')step(1);   // RTL: left = next
+  if(e.key==='ArrowRight')step(-1);
+});
+var tx=null;
+lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx>0?1:-1);tx=null});
+
+// inspiration photos open in lightbox
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.inspo-grid figure'));
+  figs.forEach(function(f,i){f.onclick=function(){
+    openLb(figs.map(function(g){var c=g.querySelector('figcaption');return {src:g.dataset.src,name:[].slice.call(c.children).filter(function(s){return getComputedStyle(s).display!=='none'})[0].textContent}}),i);
+  }});
+})();
+
+// ---------- Mobile menu ----------
+const burger=document.getElementById('burger'),menu=document.getElementById('menu'),scrim=document.getElementById('scrim');
+function setMenu(open){menu.classList.toggle('open',open);scrim.classList.toggle('show',open);burger.setAttribute('aria-expanded',open)}
+burger.onclick=function(){setMenu(!menu.classList.contains('open'))};
+document.getElementById('menuClose').onclick=function(){setMenu(false)};
+scrim.onclick=function(){setMenu(false)};
+menu.querySelectorAll('a.lnk, .btn').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+
+// ---------- Scroll effects ----------
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>10)},{passive:true});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  // highlight active menu link
+  const links={};menu.querySelectorAll('a.lnk').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  const so=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&links[e.target.id]){Object.values(links).forEach(function(a){a.classList.remove('on')});links[e.target.id].classList.add('on')}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
+}
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+setLang(curLang);
+
+// ---------- App (PWA) ----------
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+(function(){
+  var bar=document.getElementById('installBar'),go=document.getElementById('installGo'),
+      hint=document.getElementById('installHint'),deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  var dismissed=false;try{dismissed=localStorage.getItem('yosef-install-x')==='1'}catch(e){}
+  if(standalone||dismissed)return;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;setTimeout(function(){bar.classList.add('show')},2500);
+  });
+  if(isIOS){
+    hint.innerHTML='<span data-ar>اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»</span><span data-he>לחצו על כפתור השיתוף ⬆️ ואז «הוסף למסך הבית»</span>';
+    go.style.display='none';
+    setTimeout(function(){bar.classList.add('show')},2500);
+  }
+  go.onclick=function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.finally(function(){deferred=null;bar.classList.remove('show')});
+  };
+  document.getElementById('installX').onclick=function(){
+    bar.classList.remove('show');try{localStorage.setItem('yosef-install-x','1')}catch(e){}
+  };
+  window.addEventListener('appinstalled',function(){bar.classList.remove('show')});
+})();
+</script>
+</body>
+</html>
