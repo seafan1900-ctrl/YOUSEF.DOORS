@@ -317,8 +317,9 @@ footer a:hover{color:var(--gold-light)}
   .menu.open{right:0}
   .menu a.lnk{font-size:1.1rem}
   .menu-close{display:block}
-  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:94;opacity:0;pointer-events:none;transition:opacity .3s}
   .scrim.show{opacity:1;pointer-events:auto}
+  header.nav.menu-open{z-index:95}
   .burger{display:flex;z-index:75}
   .brand img{height:46px}
   .brand-txt b{font-size:1.2rem}
@@ -923,7 +924,7 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedT
 
 // ---------- Mobile menu ----------
 const burger=document.getElementById('burger'),menu=document.getElementById('menu'),scrim=document.getElementById('scrim');
-function setMenu(open){menu.classList.toggle('open',open);scrim.classList.toggle('show',open);burger.setAttribute('aria-expanded',open)}
+function setMenu(open){menu.classList.toggle('open',open);document.getElementById('nav').classList.toggle('menu-open',open);scrim.classList.toggle('show',open);burger.setAttribute('aria-expanded',open)}
 burger.onclick=function(){setMenu(!menu.classList.contains('open'))};
 document.getElementById('menuClose').onclick=function(){setMenu(false)};
 scrim.onclick=function(){setMenu(false)};
