@@ -1,7 +1,9 @@
 import * as D from './engine/deco.js';
 import { T, EV, DUR } from './timeline.js';
 const { C, lerp, seg, clamp, ss, eio, eo, ei, back, TAU, gline } = D;
-const cv = document.getElementById('c'), g = cv.getContext('2d'), W = 1920, H = 1080, CX = 960, VY = 520;
+const cv = document.getElementById('c'), g = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight, CX = W / 2;
+// Two layouts from one timeline: wide 1920x1080 and tall 1080x1920. In the tall one nothing to read sits in the top 250 or bottom 400 px (app buttons).
+const V = H > W, pick = (wide, tall) => V ? tall : wide, VY = pick(520, 850), TY = pick(972, 1425), MY = pick(540, 850);
 g.imageSmoothingQuality = 'high';
 const IM = {}, load = async n => { const i = new Image(); i.src = `img/${n}.jpg`; await i.decode(); IM[n] = i; };
 
@@ -51,7 +53,7 @@ function plate(cx, cy, w, h, p) {
   return true;
 }
 // Arabic line over Hebrew line
-function title(t, t0, t1, ar, he, { cy = 972, w = 900, h = 176, s = 76 } = {}) {
+function title(t, t0, t1, ar, he, { cy = TY, w = 900, h = 176, s = 76 } = {}) {
   if (t < t0 || t > t1) return;
   const p = Math.min(seg(t, t0, t0 + .5), 1 - seg(t, t1 - .3, t1));
   if (!plate(CX, cy, w, h, p)) return;
@@ -63,7 +65,7 @@ function title(t, t0, t1, ar, he, { cy = 972, w = 900, h = 176, s = 76 } = {}) {
 }
 
 // ---------------------------------------------------------------- doors in perspective
-const F = 1000, REST = 500, GAP = 900, HW = 470, UP = 400, DN = 187, BOT = 443;
+const F = pick(1000, 1200), REST = 500, S0 = F / REST, GAP = 900, HW = 470, UP = 400, DN = 187, BOT = 443;
 const DOORS = [   // opening, seam and medallion centre in catalogue-photo pixels
   { n: 'bd-20001-b-02', L: 31, R: 337, T: 31, seam: 154, mx: 155, my: 256, w: 368 },
   { n: 'bd-70002-b-02', L: 30, R: 336, T: 31, seam: 154, mx: 155, my: 256, w: 368 },
@@ -126,7 +128,10 @@ const swing = (t, t0) => t <= t0 ? 0 : 1.42 * back((t - t0) / .85, .9);
 const camPos = t => T.open.reduce((c, o, i) => c + GAP * eio(seg(t, o + .12, T.arrive[i])), 0);
 function drawWall(j, t, c, inside) {              // wall j, its door, and whatever the open door reveals
   const r = REST + j * GAP - c, th = j < 3 ? swing(t, T.open[j]) : 0;
-  if (th > 0) { corridor(r, r + GAP); drawWall(j + 1, t, c, true); }
+  if (th > 0) {                                     // seen only through the opening, so the room we stand in keeps its floor
+    g.save(); if (r >= 14) { const d = DOORS[j], s = F / r; g.beginPath(); g.rect(CX + (d.L - d.mx) * s - 1, VY + (d.T - d.my) * s - 1, (d.R - d.L) * s + 2, (BOT - d.T) * s + 2); g.clip(); }
+    corridor(r, r + GAP); drawWall(j + 1, t, c, true); g.restore();
+  }
   if (r < 14) return;
   leaf(DOORS[j], -1, th, r); leaf(DOORS[j], 1, th, r); wall(DOORS[j], r, inside ? [-HW, -UP, HW, DN] : null);
 }
@@ -160,21 +165,21 @@ function shot1(t) {
 }
 
 // ---------------------------------------------------------------- 3 · the wall
-let ATL, GRID;
+let ATL, GRID; const LY = pick(460, 800);
 function buildGrid() {
   const R = D.mulberry(11), pool = [...ATL.cells]; for (let i = pool.length - 1; i > 0; i--) { const j = R() * (i + 1) | 0; [pool[i], pool[j]] = [pool[j], pool[i]]; }
   GRID = []; let k = 0; const G = 26, h = 452, sc = h / ATL.h;
-  for (const row of [0, -1, 1, -2, 2, -3, 3]) for (const sd of [-1, 1]) {
+  for (const row of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) for (const sd of [-1, 1]) {
     let x = row == 0 ? 184 + G : G / 2;
     while (x < 2700) { const c = pool[k++ % pool.length], w = c[2] * sc; GRID.push({ c, w, h, x: sd > 0 ? x : -x - w, y: row * (h + 42) }); x += w + G; }
   }
 }
 function shot3(t) {
-  const u = eio(seg(t, T.wall, 11.4)), s = 2 * Math.pow(.2, u) * (1 - .05 * seg(t, 11, 12)), d = DOORS[3];
+  const u = eio(seg(t, T.wall, 11.4)), s = S0 * Math.pow(pick(.2, .22), u) * (1 - .05 * seg(t, 11, 12)), d = DOORS[3];
   // the hexagon door: medallion on the axis at first, whole door on the axis at the end
-  const ox = lerp(184 - d.mx, 0, u), oy = lerp(226 - d.my, 0, u), X = x => CX + (x + ox) * s, Y = y => lerp(VY, 540, u) + (y + oy) * s;
+  const ox = lerp(184 - d.mx, 0, u), oy = lerp(226 - d.my, 0, u), X = x => CX + (x + ox) * s, Y = y => lerp(VY, MY, u) + (y + oy) * s;
   g.fillStyle = '#0b0806'; g.fillRect(0, 0, W, H);
-  D.sunburst(g, CX, 540, { rays: 72, r1: 1400, mode: 'wedges', colorA: 'rgba(201,162,75,.16)', rot: t * .02 });
+  D.sunburst(g, CX, MY, { rays: 72, r1: 1400, mode: 'wedges', colorA: 'rgba(201,162,75,.16)', rot: t * .02 });
   for (const q of GRID) {                           // counted light: the doors switch on outwards from the centre
     const x = X(q.x), y = Y(q.y - q.h / 2), w = q.w * s, h = q.h * s; if (x > W || x + w < 0 || y > H || y + h < 0) continue;
     const on = t - (T.wall + .1 + Math.hypot(q.x + q.w / 2, q.y * 1.3) / 1900), a = ss(on / .16), fl = on > 0 ? Math.exp(-on * 7) : 0;
@@ -185,26 +190,26 @@ function shot3(t) {
   if (surr > 0) { g.save(); g.globalAlpha = surr; corridor(REST - GAP, REST); wall(d, REST, [-HW, -UP, HW, DN]); g.restore(); }
   g.drawImage(IM[d.n], 0, 0, IM[d.n].width, IM[d.n].height * .982, X(-184), Y(-226), 368 * s, 444 * s); if (surr < 1) gline(g, D.rectPts(X(-190), Y(-232), 380 * s, 456 * s), { w: 3, glow: .5, alpha: 1 - surr });
   g.fillStyle = `rgba(6,4,2,${.42 * seg(t, 9.7, 10.3)})`; g.fillRect(0, 0, W, H);
-  if (!plate(CX, 540, 860, 430, seg(t, 9.35, 9.8))) return;
+  if (!plate(CX, MY, 860, 430, seg(t, 9.35, 9.8))) return;
   const a = ss(seg(t, 9.63, 9.78)), land = T.count[1], n = Math.max(1, Math.round(200 * eio(seg(t, T.count[0], land)))), pop = t > land ? 1 + .12 * Math.exp(-(t - land) * 9) : 1;
-  g.save(); g.globalAlpha = a; g.translate(CX, 540); g.scale(pop, pop); g.translate(-CX, -540);
-  type((t >= land ? '+' : '') + n, CX, 556, 210, { he: true, sheen: lerp(.15, .6, seg(t, land, land + .6)), id: 'n' }); g.restore();
-  type('موديل وتصميم', CX, 632, 68, { alpha: a }); type('דגמים ועיצובים', CX, 704, 52, { he: true, alpha: a, fill: C.ivory });
-  if (t > land) for (const sd of [-1, 1]) D.sparkle(g, CX + sd * 330, 430, 50 * Math.exp(-(t - land) * 2) + 10, { rot: t });
+  g.save(); g.globalAlpha = a; g.translate(CX, MY); g.scale(pop, pop); g.translate(-CX, -MY);
+  type((t >= land ? '+' : '') + n, CX, MY + 16, 210, { he: true, sheen: lerp(.15, .6, seg(t, land, land + .6)), id: 'n' }); g.restore();
+  type('موديل وتصميم', CX, MY + 92, 68, { alpha: a }); type('דגמים ועיצובים', CX, MY + 164, 52, { he: true, alpha: a, fill: C.ivory });
+  if (t > land) for (const sd of [-1, 1]) D.sparkle(g, CX + sd * 330, MY - 110, 50 * Math.exp(-(t - land) * 2) + 10, { rot: t });
 }
 
 // ---------------------------------------------------------------- 4 · the lock
 function steelLeaf(sd, x) {        // one lacquer-steel leaf; x = its seam edge on screen
   g.save(); g.beginPath(); g.rect(sd < 0 ? x - 1100 : x, -100, 1100, H + 200); g.clip();
   const gr = g.createLinearGradient(x - 900, 0, x + 900, H); gr.addColorStop(0, '#0f0d0b'); gr.addColorStop(.45, '#2c2720'); gr.addColorStop(1, '#0c0a08'); g.fillStyle = gr; g.fillRect(x - 1100, -100, 2200, H + 200);
-  D.sunburst(g, x, 460, { rays: 60, r0: 250, r1: 1300, mode: 'wedges', colorA: 'rgba(201,162,75,.09)' });
-  for (const [r, w] of [[330, 4], [346, 1.4], [520, 1.4], [536, 3], [552, 1.4], [760, 2], [960, 1.4]]) gline(g, D.arcPts(x, 460, r, 0, TAU, 120), { w, bb: [x - r, 460 - r, x + r, 460 + r] });
-  for (let i = 0; i < 9; i++) D.airbrush(g, D.arcPts(x + sd * 900, 60 + i * 120, 13, 0, TAU, 24), { base: C.gold1, rim: 1 });
+  D.sunburst(g, x, LY, { rays: 60, r0: 250, r1: 1300, mode: 'wedges', colorA: 'rgba(201,162,75,.09)' });
+  for (const [r, w] of [[330, 4], [346, 1.4], [520, 1.4], [536, 3], [552, 1.4], [760, 2], [960, 1.4]]) gline(g, D.arcPts(x, LY, r, 0, TAU, 120), { w, bb: [x - r, LY - r, x + r, LY + r] });
+  for (let i = 0; i < H / 120; i++) D.airbrush(g, D.arcPts(x + sd * (CX - 60), 60 + i * 120, 13, 0, TAU, 24), { base: C.gold1, rim: 1 });
   gline(g, [[x + sd * 6, -100], [x + sd * 6, H + 100]], { w: 5 }); gline(g, [[x + sd * 16, -100], [x + sd * 16, H + 100]], { w: 1.4 });
   g.restore();
 }
 function shot4(t) {   // drawn over whatever is behind; every part belongs to one of the two leaves
-  const cl = ei(seg(t, T.shut, T.clang)), op = eio(seg(t, T.unlock, 15.35)), sh = t > T.clang ? 10 * Math.exp(-(t - T.clang) * 14) * Math.cos((t - T.clang) * 70) : 0, gap = (1 - cl) * 1000 + op * 1000, Y0 = 460;
+  const cl = ei(seg(t, T.shut, T.clang)), op = eio(seg(t, T.unlock, 15.35)), sh = t > T.clang ? 10 * Math.exp(-(t - T.clang) * 14) * Math.cos((t - T.clang) * 70) : 0, gap = (1 - cl + op) * (CX + 40), Y0 = LY;
   g.save(); g.translate(CX, Y0); const z = 1 + .06 * seg(t, T.clang, T.unlock); g.scale(z, z); g.translate(-CX, -Y0);
   const at = sd => CX + sd * (gap - sh);
   for (const sd of [-1, 1]) steelLeaf(sd, at(sd));
@@ -212,7 +217,7 @@ function shot4(t) {   // drawn over whatever is behind; every part belongs to on
   T.bolts.forEach((b, i) => {                       // three pairs of bolts, thrown one per beat
     const p = back(seg(t, b - .09, b + .1), 1.2) * (1 - back4), y = ys[i], yy = 30;
     for (const sd of [-1, 1]) {
-      const bx = at(sd), hx = i ? 260 : 560, x0 = bx + sd * (i ? lerp(150, 4, p) : lerp(430, 246, p)), x1 = bx + sd * hx, l = Math.min(x0, x1), rr = Math.max(x0, x1);
+      const bx = at(sd), hx = i ? 260 : pick(560, 425), x0 = bx + sd * (i ? lerp(150, 4, p) : lerp(pick(430, 325), 246, p)), x1 = bx + sd * hx, l = Math.min(x0, x1), rr = Math.max(x0, x1);
       D.airbrush(g, D.rectPts(l, y - yy, rr - l, 2 * yy), { base: C.gold1, light: C.goldHi, dark: C.gold0, dir: -Math.PI / 2, rim: 2, bbox: [l, y - yy, l + 60, y + yy] });
       const box = stepPts(bx + sd * hx, y, 190, 110, 12); D.airbrush(g, box, { base: '#3a3024', rim: 2 }); gline(g, box, { w: 2.6, closed: true });
       const u = t - b; if (u > 0 && u < .5) D.sparkle(g, x0, y, 90 * (1 - u / .5), { rot: u * 2 });
@@ -220,7 +225,7 @@ function shot4(t) {   // drawn over whatever is behind; every part belongs to on
   });
   let rot = 0; for (const b of T.bolts) rot += TAU / 6 * back(seg(t, b - .12, b + .16), 1.4); rot -= TAU / 2 * back4;
   for (const sd of [-1, 1]) {                       // the wheel, split along the seam
-    const x = at(sd), bb = r => [x - r, Y0 - r, x + r, Y0 + r]; g.save(); g.beginPath(); g.rect(sd < 0 ? x - 400 : x, 60, 400, 800); g.clip();
+    const x = at(sd), bb = r => [x - r, Y0 - r, x + r, Y0 + r]; g.save(); g.beginPath(); g.rect(sd < 0 ? x - 400 : x, Y0 - 400, 400, 800); g.clip();
     D.airbrush(g, D.arcPts(x, Y0, 236, 0, TAU, 90), { base: '#4a3a22', light: C.gold2, dark: '#120d08', rim: 3 }); gline(g, D.arcPts(x, Y0, 236, 0, TAU, 90), { w: 6, bb: bb(236) });
     for (let i = 0; i < 6; i++) {
       const a = rot + i * TAU / 6, c = Math.cos(a), s = Math.sin(a), n = 17, P = [[70, -n], [204, -n * .6], [204, n * .6], [70, n]].map(q => [x + c * q[0] - s * q[1], Y0 + s * q[0] + c * q[1]]);
@@ -236,8 +241,8 @@ function shot4(t) {   // drawn over whatever is behind; every part belongs to on
 // ---------------------------------------------------------------- 4b · made to measure: single, door and a half, double
 const SZ = ['bd-60005-a-02', 'bd-60001-b-01', 'bd-20001-b-03'];
 function shotSize(t) {
-  D.ground(g, W, H, { top: '#1d150c', bot: '#0b0806', vig: .5 }); D.sunburst(g, CX, 850, { rays: 72, r0: 60, r1: 1500, mode: 'both', a0: Math.PI, a1: TAU, colorA: 'rgba(201,162,75,.10)', w: 1.8, alpha: .7 });
-  const top = 90, bot = 850, h = bot - top; let i = -1; T.sizes.forEach((s, j) => { if (t >= s - .02) i = j; });
+  D.ground(g, W, H, { top: '#1d150c', bot: '#0b0806', vig: .5 }); D.sunburst(g, CX, pick(850, 1290), { rays: 72, r0: 60, r1: 1500, mode: 'both', a0: Math.PI, a1: TAU, colorA: 'rgba(201,162,75,.10)', w: 1.8, alpha: .7 });
+  const top = pick(90, 330), bot = pick(850, 1290), h = bot - top; let i = -1; T.sizes.forEach((s, j) => { if (t >= s - .02) i = j; });
   const wd = j => IM[SZ[j]].width / (IM[SZ[j]].height * .982) * h, w = i < 0 ? 20 + (wd(0) - 20) * eo(seg(t, 14.9, 15.45)) : i == 0 ? wd(0) : lerp(wd(i - 1), wd(i), back(seg(t, T.sizes[i] - .02, T.sizes[i] + .24), 1.6));
   g.fillStyle = '#0a0705'; g.fillRect(CX - w / 2, top, w, h);
   if (i >= 0) {
@@ -245,7 +250,7 @@ function shotSize(t) {
     g.drawImage(im, 0, 0, im.width, im.height * .982, CX - w / 2, top, w, h); g.fillStyle = `rgba(255,220,150,${.6 * Math.exp(-(t - T.sizes[i]) * 8)})`; g.fillRect(CX - w / 2, top, w, h); g.restore();
   }
   gline(g, D.rectPts(CX - w / 2, top, w, h), { w: 5, glow: .5 }); gline(g, D.rectPts(CX - w / 2 - 14, top - 14, w + 28, h + 14), { w: 1.6 });
-  const y = 44; g.globalAlpha = eo(seg(t, 14.9, 15.4));                                       // dimension lines
+  const y = top - 46; g.globalAlpha = eo(seg(t, 14.9, 15.4));                                       // dimension lines
   gline(g, [[CX - w / 2, y], [CX + w / 2, y]], { w: 2.4 });
   for (const sd of [-1, 1]) {
     const x = CX + sd * w / 2, X = x + sd * 70; gline(g, [[x, y - 18], [x, y + 18]], { w: 2.4 }); gline(g, [[x - sd * 24, y - 11], [x, y], [x - sd * 24, y + 11]], { w: 2.4 });
@@ -257,13 +262,13 @@ function shotSize(t) {
 // ---------------------------------------------------------------- 5 · home
 const PH = { 'bd-20001-b-01': [.595, .475], 'ra-2206': [.655, .455] };   // centre of the door in each photo
 function photo(n, u, clip) {
-  const im = IM[n], k = Math.max(1330 / im.width, 830 / im.height) * (1.02 + .07 * u), [fx, fy] = PH[n];
-  const x = clamp(CX - im.width * k * fx, CX + 660 - im.width * k, CX - 660);
-  g.save(); g.clip(clip); g.drawImage(im, x, 480 - im.height * k * fy, im.width * k, im.height * k); g.restore();
+  const im = IM[n], k = Math.max(pick(1330, 1000) / im.width, pick(830, 1130) / im.height) * (1.02 + .07 * u), [fx, fy] = PH[n];
+  const x = clamp(CX - im.width * k * fx, CX + pick(660, 490) - im.width * k, CX - pick(660, 490));
+  g.save(); g.clip(clip); g.drawImage(im, x, pick(480, 785) - im.height * k * fy, im.width * k, im.height * k); g.restore();
 }
 function shot5(t) {
-  D.ground(g, W, H, { top: '#1d150c', bot: '#0b0806', vig: .4 }); D.sunburst(g, CX, 860, { rays: 72, r0: 300, r1: 1500, mode: 'both', a0: Math.PI, a1: TAU, colorA: 'rgba(201,162,75,.12)', w: 1.8, alpha: .8 });
-  const wA = lerp(620, 1300, eio(seg(t, T.home - .25, T.home + .45))), base = 866, hA = 790, arch = e => zig(CX, base, wA + 2 * e, hA + e, 3, wA * .05, 40);
+  D.ground(g, W, H, { top: '#1d150c', bot: '#0b0806', vig: .4 }); D.sunburst(g, CX, pick(860, 1284), { rays: 72, r0: 300, r1: 1500, mode: 'both', a0: Math.PI, a1: TAU, colorA: 'rgba(201,162,75,.12)', w: 1.8, alpha: .8 });
+  const wA = lerp(620, pick(1300, 960), eio(seg(t, T.home - .25, T.home + .45))), base = pick(866, 1290), hA = pick(790, 1010), arch = e => zig(CX, base, wA + 2 * e, hA + e, 3, wA * .05, 40);
   const P = D.toPath(arch(0), true); g.fillStyle = '#0a0705'; g.fill(P); photo('bd-20001-b-01', seg(t, 18, 20.4), P);
   const sp = eio(seg(t, T.split - .15, T.split + .4));                                         // the second photo opens from the centre seam
   if (sp > 0) {
@@ -275,11 +280,12 @@ function shot5(t) {
 }
 function darkLeaves(t) {                            // two lacquer leaves close over the live shot
   const c = ei(seg(t, T.dark, T.clunk)); if (c <= 0) return;
-  for (const sd of [-1, 1]) { const x = CX + sd * (1 - c) * 980; g.fillStyle = '#0c0907'; g.fillRect(sd < 0 ? x - 1000 : x, 0, 1000, H); gline(g, [[x, 0], [x, H]], { w: 6, glow: .4 }); }
+  for (const sd of [-1, 1]) { const x = CX + sd * (1 - c) * (CX + 20); g.fillStyle = '#0c0907'; g.fillRect(sd < 0 ? x - 1000 : x, 0, 1000, H); gline(g, [[x, 0], [x, H]], { w: 6, glow: .4 }); }
 }
 
 // ---------------------------------------------------------------- 6-7 · the last door
-const ARCH = e => zig(CX, 1100, 1400 + 2 * e, 1010 + e, 4, 50, 40);
+const ARCH = e => zig(CX, H + 20, pick(1400, 930) + 2 * e, pick(1010, 1720) + e, 4, pick(50, 40), 40);
+const NY = pick(470, 860);
 function finale(t) {
   const d = DOORS[0], L = T.last;
   if (t < L) {
@@ -288,28 +294,28 @@ function finale(t) {
     knockRings(t, [...T.knocks2, T.turn], 2, .95);
     const u = t - T.turn; if (u > 0) {              // light through the seam
       const k = ss(u / .45), X = CX - 2, gr = g.createLinearGradient(X - 26, 0, X + 26, 0); gr.addColorStop(0, 'rgba(255,214,130,0)'); gr.addColorStop(.5, 'rgba(255,236,190,.95)'); gr.addColorStop(1, 'rgba(255,214,130,0)');
-      g.save(); g.globalAlpha = k; g.fillStyle = gr; g.fillRect(X - 26, VY - 450 * k, 52, 824 * k); g.restore();
+      g.save(); g.globalAlpha = k; g.fillStyle = gr; g.fillRect(X - 26, VY - 225 * S0 * k, 52, 412 * S0 * k); g.restore();
     }
     if (t < 22.35) { g.globalAlpha = 1 - ss(seg(t, 22, 22.35)); g.fillStyle = '#0c0907'; g.fillRect(0, 0, W, H); gline(g, [[CX, 0], [CX, H]], { w: 10 }); g.globalAlpha = 1; }
     return;
   }
   // what lies behind: gold daylight, settling into a lacquer stage
-  const w = ss(seg(t, L + .7, L + 2)), gr = g.createRadialGradient(CX, 470, 30, CX, 470, 1250);
+  const w = ss(seg(t, L + .7, L + 2)), gr = g.createRadialGradient(CX, NY, 30, CX, NY, 1250);
   gr.addColorStop(0, D.mix('#fff3cf', '#6a4a1c', w)); gr.addColorStop(.35, D.mix('#f0c56a', '#33230f', w)); gr.addColorStop(1, D.mix('#a87428', '#0c0805', w)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-  D.sunburst(g, CX, 470, { rays: 64, r1: 1500, mode: 'both', rot: (t - L) * .035, colorA: `rgba(255,214,130,${lerp(.35, .13, w)})`, w: 2.4, alpha: .9 });
+  D.sunburst(g, CX, NY, { rays: 64, r1: 1500, mode: 'both', rot: (t - L) * .035, colorA: `rgba(255,214,130,${lerp(.35, .13, w)})`, w: 2.4, alpha: .9 });
   const p = eio(seg(t, L + .5, L + 1.3));
   if (p > 0) {
     const P = D.toPath(ARCH(0), true); g.save(); g.globalAlpha = p * .86; g.fillStyle = '#0c0906'; g.fill(P); g.restore();
-    g.save(); g.clip(P); D.sunburst(g, CX, 470, { rays: 64, r0: 120, r1: 1100, rot: (t - L) * .035, w: 1.6, alpha: .2 * p }); D.glow(g, CX, 330, 620, '#ffc86a', .2 * p); g.restore();
+    g.save(); g.clip(P); D.sunburst(g, CX, NY, { rays: 64, r0: 120, r1: 1100, rot: (t - L) * .035, w: 1.6, alpha: .2 * p }); D.glow(g, CX, NY - 140, 620, '#ffc86a', .2 * p); g.restore();
     for (const [e, lw] of [[0, 6], [22, 2], [40, 2], [70, 3.4]]) gline(g, ARCH(e), { w: lw, part: p, glow: e ? 0 : .5 });
   }
   // the name
   const n = T.name, a = ss(seg(t, n + .08, n + .4)), sh = t > 28 ? lerp(.1, .55, eo(seg(t, 28, 29))) : lerp(.08, .55, eo(seg(t, n, n + 1.6)));
-  type('أبواب يوسف', CX, 330 + (1 - a) * 40, 200, { alpha: a, sheen: sh, weight: 700 });
-  const b = ss(seg(t, n + .2, n + .5)); type('דלתות יוסף', CX, 512 + (1 - b) * 40, 146, { he: true, alpha: b, fill: C.ivory });
-  const q = eio(seg(t, n + .45, n + .9)); if (q > 0) { gline(g, [[CX - 520 * q, 586], [CX + 520 * q, 586]], { w: 3 }); gline(g, [[CX - 420 * q, 598], [CX + 420 * q, 598]], { w: 1.2 }); D.sparkle(g, CX, 592, 26 * q); }
-  const c = ss(seg(t, n + .7, n + 1)); type('058-4012064', CX, 750 + (1 - c) * 30, 146, { he: true, alpha: c, sheen: sh });
-  const e = ss(seg(t, n + .95, n + 1.25)); type('استشارة مجانية · بيع وتركيب', CX, 866, 68, { alpha: e }); type('ייעוץ חינם · מכירה והרכבה', CX, 952, 54, { he: true, alpha: e, fill: C.ivory });
+  type('أبواب يوسف', CX, pick(330, 610) + (1 - a) * 40, pick(200, 180), { alpha: a, sheen: sh, weight: 700 });
+  const b = ss(seg(t, n + .2, n + .5)); type('דלתות יוסף', CX, pick(512, 800) + (1 - b) * 40, pick(146, 150), { he: true, alpha: b, fill: C.ivory });
+  const q = eio(seg(t, n + .45, n + .9)); if (q > 0) { const ly = pick(586, 895), lw = pick(520, 380); gline(g, [[CX - lw * q, ly], [CX + lw * q, ly]], { w: 3 }); gline(g, [[CX - lw * .8 * q, ly + 12], [CX + lw * .8 * q, ly + 12]], { w: 1.2 }); D.sparkle(g, CX, ly + 6, 26 * q); }
+  const c = ss(seg(t, n + .7, n + 1)); type('058-4012064', CX, pick(750, 1085) + (1 - c) * 30, pick(146, 128), { he: true, alpha: c, sheen: sh });
+  const e = ss(seg(t, n + .95, n + 1.25)); type('استشارة مجانية · بيع وتركيب', CX, pick(866, 1235), 68, { alpha: e }); type('ייעוץ חינם · מכירה והרכבה', CX, pick(952, 1335), pick(54, 58), { he: true, alpha: e, fill: C.ivory });
   // the door itself, opening as we walk through it
   const th = 1.45 * eio(seg(t, L - .02, L + 1)), r = lerp(REST, 40, ei(seg(t, L + .15, L + 1.15))); if (t > L + 1.12) return;
   leaf(d, -1, th, r); leaf(d, 1, th, r); wall(d, r);

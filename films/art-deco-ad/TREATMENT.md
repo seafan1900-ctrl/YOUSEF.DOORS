@@ -41,3 +41,6 @@ Instruments: piano, clarinet, muted trumpet, pizzicato bass, brushes, strings, b
 
 ## Type
 Geometric Kufi for Arabic, a matching display face for Hebrew, both gold on lacquer in a stepped bar that unfolds from the centre. Brand gold; one accent: the warm wood of the doors themselves (everything drawn stays gold and black).
+
+## Tall version (1080x1920)
+Same timeline and sound. Doors fill the width; every text sits between y = 250 and y = 1520, clear of the buttons stories and TikTok lay over the picture. Layout switch: `pick(wide, tall)` in film.js.
