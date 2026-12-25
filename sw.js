@@ -13,6 +13,8 @@ self.addEventListener('fetch',e=>{
   const r=e.request;
   if(r.method!=='GET')return;
   const url=new URL(r.url);
+  // video: let the browser stream it (range requests), never cache
+  if(r.headers.has('range')||url.pathname.endsWith('.mp4'))return;
   // pages: network first, fall back to cache
   if(r.mode==='navigate'){
     e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));
