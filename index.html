@@ -183,6 +183,8 @@ section{padding:5.5rem 0}
 .film-cta .btn-line{background:transparent;color:var(--charcoal);border:1.5px solid var(--charcoal);box-shadow:none}
 .film-cta .btn-line:hover{background:var(--charcoal);color:#fff}
 .film video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:var(--ink);box-shadow:0 24px 60px rgba(40,40,40,.22)}
+.film .film-second{margin-top:4.5rem}
+.film h3{font-family:var(--font-display);font-size:clamp(1.6rem,3.2vw,2.3rem);color:var(--charcoal);line-height:1.25;margin-bottom:.8rem}
 .film-box{position:relative}
 .film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.6rem;white-space:nowrap;background:var(--gold);color:#fff;border:none;border-radius:40px;padding:1rem 1.6rem;font-family:var(--font-body);font-weight:700;font-size:1.05rem;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.45);transition:background .2s}
 .film-play:hover{background:var(--gold-deep)}
@@ -571,6 +573,28 @@ footer a:hover{color:var(--gold-light)}
         b.addEventListener('click',function(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){b.hidden=false})});
         v.addEventListener('play',function(){b.hidden=true});
         v.addEventListener('ended',function(){b.hidden=false});
+      })();
+      </script>
+    </div>
+  </div>
+  <div class="wrap film-second">
+    <div class="reveal">
+      <h3><span data-ar>5 أسباب لاختيار أبواب يوسف</span><span data-he>5 סיבות לבחור בדלתות יוסף</span></h3>
+      <p><span data-ar>احترافية، جودة، كفالة 10 سنوات، أمان وسرعة. أبواب ذات حضور أنيق وقوي، مزيج من القديم والحديث وزخارف مميزة.</span><span data-he>מקצועיות, איכות, 10 שנות אחריות, ביטחון ומהירות. דלתות עם נוכחות אלגנטית וחזקה, שילוב של ישן וחדש ועיטורים מיוחדים.</span></p>
+    </div>
+    <div class="reveal film-box">
+      <video id="reasonsVideo" controls playsinline preload="none" poster="video/yousef-doors-5-reasons-poster.jpg" width="1080" height="1920" aria-label="5 أسباب لاختيار أبواب يوسف · 5 סיבות לבחור בדלתות יוסף">
+        <source src="video/yousef-doors-5-reasons.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="film-play" id="reasonsPlay" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke-linecap="round"/></svg><span data-ar>شغّل مع الصوت</span><span data-he>הפעילו עם קול</span></button>
+      <script>
+      (function(){
+        var b=document.getElementById('reasonsPlay'),v=document.getElementById('reasonsVideo'),o=document.querySelector('#film video');
+        b.hidden=false;
+        b.addEventListener('click',function(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){b.hidden=false})});
+        v.addEventListener('play',function(){b.hidden=true;o.pause()});
+        v.addEventListener('ended',function(){b.hidden=false});
+        o.addEventListener('play',function(){v.pause()});
       })();
       </script>
     </div>
