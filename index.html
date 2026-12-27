@@ -599,6 +599,28 @@ footer a:hover{color:var(--gold-light)}
       </script>
     </div>
   </div>
+  <div class="wrap film-second">
+    <div class="reveal">
+      <h3><span data-ar>قبل وبعد التركيب</span><span data-he>לפני ואחרי ההתקנה</span></h3>
+      <p><span data-ar>من فتحة خام إلى باب بوليمر أبيض جاهز. شاهد الفرق في تركيب حقيقي من عملنا.</span><span data-he>מפתח גולמי לדלת פולימר לבנה. צפו בהבדל בהתקנה אמיתית שלנו. הסרטון בערבית.</span></p>
+    </div>
+    <div class="reveal film-box">
+      <video id="installVideo" controls playsinline preload="none" poster="video/yousef-doors-before-after-poster.jpg" width="1080" height="1920" aria-label="قبل وبعد التركيب · לפני ואחרי ההתקנה">
+        <source src="video/yousef-doors-before-after.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="film-play" id="installPlay" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke-linecap="round"/></svg><span data-ar>شغّل مع الصوت</span><span data-he>הפעילו עם קול</span></button>
+      <script>
+      (function(){
+        var b=document.getElementById('installPlay'),v=document.getElementById('installVideo'),all=document.querySelectorAll('#film video');
+        b.hidden=false;
+        b.addEventListener('click',function(){v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){b.hidden=false})});
+        v.addEventListener('play',function(){b.hidden=true});
+        v.addEventListener('ended',function(){b.hidden=false});
+        all.forEach(function(x){x.addEventListener('play',function(){all.forEach(function(y){if(y!==x)y.pause()})})});
+      })();
+      </script>
+    </div>
+  </div>
 </section>
 
 <section class="collections" id="collections">
