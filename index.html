@@ -144,7 +144,7 @@ header.nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .hero h1 em{color:var(--gold-light);font-style:normal}
 .hero p.lead{color:rgba(255,255,255,.8);font-size:clamp(1rem,1.5vw,1.15rem);max-width:540px;margin-bottom:2.2rem}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
-.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1.4rem 2.5rem;margin-top:3rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.12)}
 .hero-stats div b{font-family:var(--font-display);color:var(--gold-light);font-size:2.1rem;display:block;line-height:1.1}
 .hero-stats div .lbl{color:rgba(255,255,255,.66);font-size:.85rem}
 .hero-media{position:relative;justify-self:center;width:100%;max-width:520px}
@@ -400,7 +400,7 @@ footer a:hover{color:var(--gold-light)}
   .foot-grid{grid-template-columns:1fr}
   .topbar .tb-right{display:none}
   .split .txt{padding:2.2rem}
-  .hero-stats{gap:1.2rem;justify-content:space-between;width:100%}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;width:100%}
   .hero-stats div b{font-size:1.6rem}
   .hero-stats div .lbl{font-size:.72rem}
   section{padding:3.5rem 0}
@@ -445,8 +445,8 @@ footer a:hover{color:var(--gold-light)}
 <div class="topbar">
   <div class="wrap">
     <div>
-      <span data-ar>يوميًا <bdi dir="ltr">10:00–22:00</bdi> — تركيب احترافي بضمان</span>
-      <span data-he>כל יום <bdi dir="ltr">10:00–22:00</bdi> — הרכבה מקצועית באחריות</span>
+      <span data-ar>يوميًا <bdi dir="ltr">10:00–22:00</bdi> — خبرة 10 سنوات وضمان 10 سنوات</span>
+      <span data-he>כל יום <bdi dir="ltr">10:00–22:00</bdi> — 10 שנות ניסיון ו־10 שנות אחריות</span>
     </div>
     <div class="tb-right">
       <a href="tel:0584012064">📞 058-4012064</a>
@@ -505,6 +505,8 @@ footer a:hover{color:var(--gold-light)}
       </div>
       <div class="hero-stats">
         <div><b>+350</b><span class="lbl"><span data-ar>موديل وتصميم</span><span data-he>דגמים ועיצובים</span></span></div>
+        <div><b>10</b><span class="lbl"><span data-ar>سنوات ضمان</span><span data-he>שנות אחריות</span></span></div>
+        <div><b>10</b><span class="lbl"><span data-ar>سنوات خبرة</span><span data-he>שנות ניסיון</span></span></div>
         <div><b><span data-ar>صفر</span><span data-he>קו אפס</span></b><span class="lbl"><span data-ar>تشطيب على خط الجدار</span><span data-he>משקוף בקו הקיר</span></span></div>
         <div><b><span data-ar>ذكي</span><span data-he>חכם</span></b><span class="lbl"><span data-ar>قفل ذكي اختياري</span><span data-he>מנעול חכם אופציונלי</span></span></div>
       </div>
