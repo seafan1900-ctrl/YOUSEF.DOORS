@@ -6,3 +6,12 @@
 ## Review
 
 One line added to `index.html`; nothing visible changes. Keep the tag: Google re-checks it periodically.
+
+# Inspiration section title
+
+- [x] Replace the "real homes" title in `#inspo` in both languages
+- [x] Publish to `main`
+
+## Review
+
+The section's four photos come from the catalogue, so the title no longer presents them as our installations. Video and photos unchanged.
