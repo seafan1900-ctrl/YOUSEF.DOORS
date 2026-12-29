@@ -18,10 +18,14 @@ The section's four photos come from the catalogue, so the title no longer presen
 
 # Kinetic-typography reel (thread-motion)
 
-Vertical 1080×1920 Arabic MP4, about 29s, 12 scenes, sound effects only. Site untouched.
+Vertical 1080×1920 Arabic MP4, about 30s, 12 scenes, sound effects only. Site untouched.
 
-- [ ] Script and look approved by Yousef
-- [ ] Write `storyboard.json` (gold / charcoal / cream theme)
-- [ ] Render the still sheet; fix every warning
-- [ ] Render the MP4; check frames at transitions and the end
-- [ ] Send the MP4 and add a review here
+- [x] Script and look approved by Yousef
+- [x] Write `storyboard.json` (gold / charcoal / cream theme)
+- [x] Render the still sheet; fix every warning
+- [x] Render the MP4; check frames at transitions and the end
+- [x] Send the MP4 and add a review here
+
+## Review
+
+30.2s MP4 (10 MB) delivered in chat; it is not in the repo and the site is unchanged. The typing and stretch scenes run slightly longer than planned so they hold before the next move. The caption band in the overview scene was widened so it stays separate from the panels behind it.
