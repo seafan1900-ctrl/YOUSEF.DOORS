@@ -29,3 +29,5 @@ Vertical 1080×1920 Arabic MP4, about 30s, 12 scenes, sound effects only. Site u
 ## Review
 
 30.2s MP4 (10 MB) delivered in chat; it is not in the repo and the site is unchanged. The typing and stretch scenes run slightly longer than planned so they hold before the next move. The caption band in the overview scene was widened so it stays separate from the panels behind it.
+
+Follow-up: added an Arabic voice-over on request (31.1s version). The voice is synthetic (Piper `ar_JO-kareem-medium`); its licence for commercial use has not been confirmed.
