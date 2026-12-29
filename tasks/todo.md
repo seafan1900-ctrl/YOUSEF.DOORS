@@ -15,3 +15,13 @@ One line added to `index.html`; nothing visible changes. Keep the tag: Google re
 ## Review
 
 The section's four photos come from the catalogue, so the title no longer presents them as our installations. Video and photos unchanged.
+
+# Kinetic-typography reel (thread-motion)
+
+Vertical 1080×1920 Arabic MP4, about 29s, 12 scenes, sound effects only. Site untouched.
+
+- [ ] Script and look approved by Yousef
+- [ ] Write `storyboard.json` (gold / charcoal / cream theme)
+- [ ] Render the still sheet; fix every warning
+- [ ] Render the MP4; check frames at transitions and the end
+- [ ] Send the MP4 and add a review here
