@@ -33,3 +33,5 @@ Vertical 1080×1920 Arabic MP4, about 30s, 12 scenes, sound effects only. Site u
 Follow-up: added an Arabic voice-over on request (31.1s version). The voice is synthetic (Piper `ar_JO-kareem-medium`); its licence for commercial use has not been confirmed.
 
 Final version (26.7s): the synthetic voice was replaced by the recording Yousef supplied, at its original speed, with scene lengths re-cut to match it.
+
+Revision 2 (29.1s): on-screen text now reads "على المقاس" and "اتصل الآن"; a white polymer door (`img/p/milano_w_white.jpg`) appears in the two scenes that mention it; the logo closes the video.
