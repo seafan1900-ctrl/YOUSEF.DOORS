@@ -24,7 +24,7 @@ The section's four photos come from the catalogue, so the title no longer presen
 - [x] Point the "interior models" button at the interior block; collection cards keep opening their filter
 - [x] Correct the HPL card text that says entrance doors are made of polymer
 - [x] Check in the browser: both languages, desktop and mobile, filters, links, lightbox
-- [ ] Publish to `main` (waiting for the owner)
+- [x] Publish to `main`
 
 ## Review
 
