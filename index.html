@@ -230,6 +230,8 @@ section{padding:5.5rem 0}
 .door .cap .tag{font-size:.74rem;color:var(--gold-deep);background:var(--cream-warm);padding:.15rem .6rem;border-radius:20px;white-space:nowrap}
 .door .zoom{position:absolute;top:.7rem;left:.7rem;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s}
 .door:hover .zoom{opacity:1}
+.gal-more{text-align:center;margin-top:2rem}
+.gal-more [hidden]{display:none}
 .gal-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:2rem}
 
 /* ---------- Sizes ---------- */
@@ -643,7 +645,7 @@ footer a:hover{color:var(--gold-light)}
       </a>
       <a href="#gallery" data-go="hpl" class="coll reveal">
         <img src="img/door/bd-20009-b-02.jpg" alt="كسوة HPL · חיפוי HPL" loading="lazy">
-        <div class="info"><span class="k">HPL CLADDING</span><h3><span data-ar>كسوة HPL</span><span data-he>חיפוי HPL</span></h3><p><span data-ar>مظهر الخشب والحجر الطبيعي على باب من البوليمر.</span><span data-he>מראה עץ ואבן טבעיים על דלת מפולימר.</span></p><span class="go"><span data-ar>شاهد الموديلات</span><span data-he>לדגמים</span></span></div>
+        <div class="info"><span class="k">HPL CLADDING</span><h3><span data-ar>كسوة HPL</span><span data-he>חיפוי HPL</span></h3><p><span data-ar>مظهر الخشب والحجر الطبيعي لباب مدخلك.</span><span data-he>מראה עץ ואבן טבעיים לדלת הכניסה שלכם.</span></p><span class="go"><span data-ar>شاهد الموديلات</span><span data-he>לדגמים</span></span></div>
       </a>
       <a href="#gallery" data-go="laser" class="coll reveal">
         <img src="img/door/bd-70002-b-03.jpg" alt="قص ليزر · חיתוכי לייזר" loading="lazy">
@@ -657,7 +659,7 @@ footer a:hover{color:var(--gold-light)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-kicker"><span data-ar>معرض الموديلات</span><span data-he>גלריית הדגמים</span></div>
-      <h2><span data-ar>تشكيلة واسعة من الأبواب</span><span data-he>מבחר רחב של דלתות</span></h2>
+      <h2><span data-ar>أبواب المداخل</span><span data-he>דלתות כניסה</span></h2>
       <p><span data-ar>اضغط على أي باب لعرضه بشكل أكبر. كل الموديلات متوفرة بألوان إضافية.</span><span data-he>לחצו על דלת לתצוגה מוגדלת. כל הדגמים זמינים בגוונים נוספים.</span></p>
       <div class="divider"></div>
     </div>
@@ -668,9 +670,21 @@ footer a:hover{color:var(--gold-light)}
       <button data-f="laser"><span data-ar>قص ليزر</span><span data-he>חיתוכי לייזר</span><span class="n"></span></button>
       <button data-f="windows"><span data-ar>شبابيك وإطارات</span><span data-he>חלונות ומסגרות</span><span class="n"></span></button>
       <button data-f="classic"><span data-ar>كلاسيكي</span><span data-he>קלאסי</span><span class="n"></span></button>
-      <button data-f="interior"><span data-ar>أبواب داخلية</span><span data-he>דלתות פנים</span><span class="n"></span></button>
     </div>
     <div class="gallery" id="gallery-grid"></div>
+    <div class="gal-more"><button type="button" class="btn" id="galMore"><span data-ar>عرض كل الموديلات</span><span data-he>לכל הדגמים</span></button></div>
+  </div>
+</section>
+
+<section id="interior" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker"><span data-ar>معرض الموديلات</span><span data-he>גלריית הדגמים</span></div>
+      <h2><span data-ar>أبواب داخلية من البوليمر</span><span data-he>דלתות פנים מפולימר</span></h2>
+      <p><span data-ar>اضغط على أي باب لعرضه بشكل أكبر. كل الموديلات متوفرة بألوان إضافية.</span><span data-he>לחצו על דלת לתצוגה מוגדלת. כל הדגמים זמינים בגוונים נוספים.</span></p>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery" id="interior-grid"></div>
     <p class="gal-note"><span data-ar>الألوان في الصور للتوضيح فقط — كل موديل متوفر بجميع ألوان المروحة.</span><span data-he>הגוונים בתמונות להמחשה בלבד — כל דגם זמין בכל גווני המניפה.</span></p>
   </div>
 </section>
@@ -838,7 +852,7 @@ footer a:hover{color:var(--gold-light)}
         <div><b><span data-ar>الاستخدام المثالي</span><span data-he>שימוש אידיאלי</span></b><span class="d"><span data-ar>الغرف، الحمامات، والمطابخ — كل الأماكن الرطبة.</span><span data-he>חדרים, אמבטיות ומטבחים — כל האזורים הרטובים.</span></span></div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:2.4rem"><a href="#gallery" data-go="interior" class="btn"><span data-ar>شاهد موديلات الأبواب الداخلية</span><span data-he>לדגמי דלתות הפנים</span></a></div>
+    <div style="text-align:center;margin-top:2.4rem"><a href="#interior" class="btn"><span data-ar>شاهد موديلات الأبواب الداخلية</span><span data-he>לדגמי דלתות הפנים</span></a></div>
   </div>
 </section>
 
@@ -1312,19 +1326,27 @@ function dtag(d){return series[d.s][curLang]}
 const WA='972584012064';
 let curLang='he';
 try{curLang=localStorage.getItem('yosef-lang')||'he'}catch(e){}
-let curFilter='all', shown=[], lbIndex=-1, lbList=[];
+const entrance=doors.filter(function(d){return d.c!=='interior'}), interior=doors.filter(function(d){return d.c==='interior'});
+const FIRST=12;
+let curFilter='all', showAll=false, lbIndex=-1, lbList=[];
 
 // filter counts
 document.querySelectorAll('#filters button').forEach(function(b){
   var f=b.dataset.f;
-  b.querySelector('.n').textContent=f==='all'?doors.length:doors.filter(function(d){return d.c===f}).length;
+  b.querySelector('.n').textContent=f==='all'?entrance.length:entrance.filter(function(d){return d.c===f}).length;
 });
 
-const grid=document.getElementById('gallery-grid');
+const galMore=document.getElementById('galMore');
 function render(){
+  const list=entrance.filter(function(d){return curFilter==='all'||d.c===curFilter});
+  const limit=showAll?list.length:FIRST;
+  renderGrid('gallery-grid',list,limit);
+  galMore.hidden=list.length<=limit;
+}
+function renderGrid(id,list,limit){
+  const grid=document.getElementById(id);
   grid.innerHTML='';
-  shown=doors.filter(function(d){return curFilter==='all'||d.c===curFilter});
-  shown.forEach(function(d,i){
+  list.slice(0,limit).forEach(function(d,i){
     const name=dname(d), tag=dtag(d);
     const el=document.createElement('div');
     el.className=d.l?'door life':'door';
@@ -1334,7 +1356,7 @@ function render(){
     el.innerHTML='<div class="zoom"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#393f44" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></div>'+
       '<div class="ph"><img loading="lazy" decoding="async" src="img/'+d.img+'.jpg" alt="'+name+'" width="600" height="800"></div>'+
       '<div class="cap"><b>'+name+'</b><span class="tag">'+tag+'</span></div>';
-    el.onclick=function(){openLb(shown.map(toItem),i)};
+    el.onclick=function(){openLb(list.map(toItem),i)};
     el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}};
     grid.appendChild(el);
   });
@@ -1343,11 +1365,18 @@ function toItem(d){return {src:'img/'+d.img+'.jpg',name:dname(d),tag:dtag(d),mod
 
 function setFilter(f){
   curFilter=f;
+  showAll=false;
   document.querySelectorAll('#filters button').forEach(function(x){x.classList.toggle('active',x.dataset.f===f)});
   render();
 }
 document.querySelectorAll('#filters button').forEach(function(b){b.onclick=function(){setFilter(b.dataset.f)}});
 document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(){setFilter(a.dataset.go)})});
+
+galMore.onclick=function(){
+  showAll=true;
+  render();
+  document.getElementById('gallery-grid').children[FIRST].focus({preventScroll:true});
+};
 
 function setLang(lang){
   curLang=lang;
@@ -1357,6 +1386,7 @@ function setLang(lang){
   document.title=lang==='he'?'דלתות יוסף · מכירה והרכבה של דלתות כניסה':'أبواب يوسف · بيع وتركيب أبواب الدخول';
   document.querySelectorAll('.langsw button').forEach(function(b){b.classList.toggle('active', b.dataset.lang===lang)});
   render();
+  renderGrid('interior-grid',interior,interior.length);
 }
 document.querySelectorAll('.langsw button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
 
