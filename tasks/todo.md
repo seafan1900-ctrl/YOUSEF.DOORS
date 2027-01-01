@@ -26,7 +26,7 @@ The section's four photos come from the catalogue, so the title no longer presen
 
 ## Review
 
-New file `motion/doodle.html`; nothing on the site links to it or changed. Font, logo, QR code and voiceover are embedded, so the file works alone.
+New files `motion/doodle.html` and its MP4 export `motion/doodle.mp4` (30 fps, H.264 + AAC); nothing on the site links to it or changed. Font, logo, QR code and voiceover are embedded, so the file works alone.
 
 - The QR code is the owner's own image and decodes to the site address from a 1080×1920 frame and from a phone-size screenshot.
 - Voiceover: ElevenLabs, voice Yanai. The sentence was cut at its pauses and spaced to match the drawings.
