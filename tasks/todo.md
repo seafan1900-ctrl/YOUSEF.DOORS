@@ -18,11 +18,16 @@ The section's four photos come from the catalogue, so the title no longer presen
 
 # Doodle sketch motion graphic (1080×1920, 8 s, Hebrew)
 
-Status: waiting for approval of the steps and voiceover text.
+- [x] Steps and Hebrew voiceover text approved
+- [x] Hebrew voiceover, under 7.5 s
+- [x] One self-contained page: ruled notebook paper, wobbly black pen drawing, each text appears after its drawing ends
+- [x] Site QR code, real and scannable, then an orange circle drawn around it
+- [x] Check frames in the browser, 8 s timing, audio sync, QR decodes from a screenshot
 
-- [ ] Steps and Hebrew voiceover text approved
-- [ ] Hebrew voiceover, under 7.5 s
-- [ ] One self-contained page: ruled notebook paper, wobbly black pen drawing, each text appears after its drawing ends
-- [ ] Site QR code, real and scannable, then an orange circle drawn around it
-- [ ] Check frames in the browser, 8 s timing, audio sync, QR decodes from a screenshot
-- [ ] Review section
+## Review
+
+New file `motion/doodle.html`; nothing on the site links to it or changed. Font, logo, QR code and voiceover are embedded, so the file works alone.
+
+- The QR code is the owner's own image and decodes to the site address from a 1080×1920 frame and from a phone-size screenshot.
+- Voiceover: ElevenLabs, voice Yanai. The sentence was cut at its pauses and spaced to match the drawings.
+- Browsers block sound until a tap, so the page starts with a play button; tapping again replays.
